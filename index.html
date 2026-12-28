@@ -1,0 +1,830 @@
+<!DOCTYPE html><html><head><style>html{font-family:'Google Sans Text Numerals','Google Sans Flex','Google Sans',sans-serif}button,input,select,textarea{font-family:inherit}</style></head><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="HireTales — Independently moderated, anonymous workplace and interview stories from hospitality candidates, current employees, and former employees.">
+  <title>HireTales | Real Stories. Better Workplaces.</title>
+  <style>
+    :root {
+      --navy: #12243a;
+      --ink: #17283c;
+      --muted: #46576b;
+      --bg: #e5edf3;
+      --surface: #f2f6fa;
+      --card: #fbfdfe;
+      --border: #cbd7e4;
+      --mint: #5cc9b4;
+      --mint-soft: #dff3ee;
+      --mint-dark: #0f5c4e;
+      --warn-bg: #fdf4dc;
+      --warn-border: #e6ca83;
+      --ok-bg: #e4f5ea;
+      --ok-text: #145e32;
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: inherit; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap { max-width: 1050px; margin: 0 auto; padding: 0 22px; width: 100%; }
+    main { flex: 1; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 850;
+      font-size: 26px;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .brand span { color: var(--mint); }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      border: 1px solid transparent;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button:hover, .btn:hover { opacity: 0.94; }
+    button:active, .btn:active { transform: translateY(1px); }
+    button.alt, .btn.alt {
+      background: var(--mint-soft);
+      color: var(--navy);
+    }
+    button.ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: transparent;
+    }
+    button.ghost:hover { background: #edf3f8; }
+    button.ghost[aria-current="page"] {
+      background: var(--mint-soft);
+      color: var(--navy);
+      border-color: #bfe6dc;
+    }
+    button.cta[aria-current="page"] {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--mint);
+    }
+    button.danger-soft {
+      background: #fdf2f2;
+      color: #8f1d1d;
+      border-color: #f4c7c7;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #68a4ff;
+      outline-offset: 2px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.8vw, 50px);
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      margin: 0 0 14px;
+      color: var(--navy);
+    }
+    h2 { font-size: 22px; margin: 22px 0 10px; color: var(--navy); }
+    h3 { font-size: 18px; margin: 8px 0 6px; color: var(--navy); }
+    p { line-height: 1.65; margin: 0 0 12px; }
+    ul { padding-left: 20px; line-height: 1.65; }
+    li { margin-bottom: 8px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13.5px; }
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .hero p.lead { font-size: 18px; max-width: 680px; margin: 0 auto 14px; }
+    .pill-banner {
+      display: inline-block;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #5c4308;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .row-left { justify-content: flex-start; }
+    .row-between { justify-content: space-between; align-items: center; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin: 22px 0;
+      box-shadow: 0 2px 8px rgba(18, 36, 58, 0.06);
+    }
+    .panel > h1 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.7px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 2px 6px rgba(18, 36, 58, 0.05);
+    }
+    .stat strong, .stat h2 {
+      display: block;
+      font-size: 20px;
+      margin: 0 0 6px;
+      color: var(--navy);
+    }
+    .stat p { margin: 0; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--mint-soft);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--navy);
+    }
+    .tag.pending {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #5c4308;
+    }
+    .tag.rating {
+      background: var(--navy);
+      color: #fff;
+    }
+    .tag.neutral {
+      background: #eef3f8;
+      color: var(--ink);
+    }
+    .story {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .story:first-child { border-top: 0; padding-top: 8px; }
+    .story-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .story-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .story-meta { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #4a3706;
+      margin: 16px 0;
+    }
+    .success {
+      background: var(--ok-bg);
+      border: 1px solid #b6e3c6;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--ok-text);
+      margin-top: 14px;
+      font-size: 14.5px;
+    }
+    .filter {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+    .field { margin-bottom: 14px; }
+    .form-grid .field { margin-bottom: 0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c3d0df;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { resize: vertical; }
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 14.5px;
+      margin: 0 0 6px;
+      color: var(--navy);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 16px 0 6px;
+    }
+    .check-label input { width: auto; margin-top: 3px; }
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .char-ok { color: var(--ok-text); font-weight: 600; }
+    section[hidden] { display: none !important; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 24px;
+    }
+    @media (max-width: 780px) {
+      .filter { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      .grid, .filter, .form-grid { grid-template-columns: 1fr; }
+      .hero { padding: 42px 0 28px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a href="#home" class="brand" data-go="home">HireTales<span>.</span></a>
+        <div class="nav-links">
+          <button type="button" class="ghost" data-go="home">Home</button>
+          <button type="button" class="ghost" data-go="rankings">Rankings</button>
+          <button type="button" class="ghost" data-go="mission">Our Mission</button>
+          <button type="button" class="ghost" data-go="promise">Our Promise</button>
+          <button type="button" class="cta" data-go="share">Share a Story</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero">
+        <div class="pill-banner">Review Prototype · Sample stories are fictional · Nothing is published live</div>
+        <h1>Real Stories.<br>Better Workplaces.</h1>
+        <p class="lead muted">Independently moderated interview and workplace experiences from hotel, resort, and hospitality professionals.</p>
+        <div class="row">
+          <button type="button" data-go="share">Share anonymously</button>
+          <button type="button" class="alt" data-go="rankings">Explore rankings</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="stat">
+          <strong>Independent</strong>
+          <p class="muted">Employers and advertisers can never influence rankings, awards, or moderation.</p>
+        </div>
+        <div class="stat">
+          <strong>Anonymous</strong>
+          <p class="muted">No public profile required. Private email verification helps prevent spam and abuse.</p>
+        </div>
+        <div class="stat">
+          <strong>Multilingual</strong>
+          <p class="muted">Write in your own language; AI-assisted translation is planned for the live platform.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="row row-between" style="margin-bottom:14px">
+          <h2 style="margin:0">Explore Stories</h2>
+          <span id="story-count" class="small muted"></span>
+        </div>
+        <div class="filter">
+          <input id="search" placeholder="Search hotel, role, country, or keyword" aria-label="Search stories">
+          <select id="kind" aria-label="Filter by experience type">
+            <option value="">All experiences</option>
+            <option>Interview</option>
+            <option>Current employee</option>
+            <option>Former employee</option>
+          </select>
+          <select id="sectorFilter" aria-label="Filter by workplace type">
+            <option value="">All workplaces</option>
+            <option>Hotel</option>
+            <option>Resort</option>
+            <option>Hotel management company</option>
+            <option>Restaurant or food service</option>
+            <option>Other hospitality business</option>
+          </select>
+          <select id="sort" aria-label="Sort stories">
+            <option value="newest">Sort: Newest</option>
+            <option value="highest">Sort: Highest rated</option>
+            <option value="lowest">Sort: Lowest rated</option>
+          </select>
+        </div>
+        <div id="stories"></div>
+      </div>
+    </section>
+
+    <!-- RANKINGS -->
+    <section id="rankings" hidden>
+      <div class="panel">
+        <h1>Candidate &amp; Employee Rankings</h1>
+        <p class="muted">Rankings will unlock only once enough independently moderated stories have been collected for each property or employer. Never influenced by advertising or paid awards.</p>
+        <div class="grid" style="margin:20px 0">
+          <div class="stat">
+            <h2>Candidate Favorites</h2>
+            <p class="muted">Top-rated interview and recruitment experiences. Awaiting qualifying reviews.</p>
+          </div>
+          <div class="stat">
+            <h2>Employee Favorites</h2>
+            <p class="muted">Top-rated day-to-day workplace cultures. Awaiting qualifying reviews.</p>
+          </div>
+          <div class="stat">
+            <h2>Lowest-Rated Experiences</h2>
+            <p class="muted">Properties with recurring, moderated concerns—published only when sample thresholds and fairness checks are met.</p>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Proposed Methodology:</strong> Minimum 20 approved reviews per employer or property, published sample sizes, time-relevance weighting, and statistical adjustment (e.g., Bayesian smoothing) for smaller samples. No live rankings are shown in this prototype.
+        </div>
+        <div class="row row-left">
+          <button type="button" data-go="share">Contribute a story</button>
+          <button type="button" class="alt" data-go="promise">Read our moderation &amp; fairness rules</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR MISSION -->
+    <section id="mission" hidden>
+      <div class="panel">
+        <h1>Our Mission</h1>
+        <p style="font-size:20px;color:var(--navy);font-weight:700">Real Stories. Better Workplaces.</p>
+        <p>HireTales exists to give hospitality candidates and professionals a safe, independent space to share what recruitment and working life are genuinely like. Not every experience fits inside an exit interview or an annual employee survey—every firsthand voice deserves to be heard.</p>
+
+        <h2>Why We Exist</h2>
+        <p>Hospitality runs on people, yet job seekers often have little visibility into shift fairness, management culture, training quality, or interview respect before accepting an offer. We believe honest transparency helps candidates make informed decisions and helps employers build healthier workplaces.</p>
+
+        <h2>Core Values</h2>
+        <ul>
+          <li><strong>Honesty &amp; Balance:</strong> We welcome praise, constructive criticism, and practical detail equally.</li>
+          <li><strong>Accessibility:</strong> Contributors should be able to share in the language they are most comfortable writing in.</li>
+          <li><strong>Constructive Impact:</strong> Our goal is not outrage—it is surfacing recurring patterns that improve talent acquisition and employee experience across hospitality.</li>
+        </ul>
+
+        <h2>Long-Term Vision</h2>
+        <p>Starting with hotels and resorts, HireTales aims to become the most trusted global record of hospitality workplace experiences—and, with separate contributor consent and strict anonymization, a source of responsible HR research insights that elevate industry standards.</p>
+
+        <div class="row row-left" style="margin-top:20px">
+          <button type="button" data-go="share">Share your story</button>
+          <button type="button" class="alt" data-go="promise">Read our independence &amp; privacy promise</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR PROMISE -->
+    <section id="promise" hidden>
+      <div class="panel">
+        <h1>Our Promise: Independence, Moderation &amp; Privacy</h1>
+        <p class="muted">How HireTales protects contributors, stays independent from employers, and keeps moderation fair.</p>
+
+        <h2>1. Strict Independence</h2>
+        <ul>
+          <li>Employers cannot pay to improve rankings, earn awards, or remove legitimate criticism.</li>
+          <li>Advertising or sponsorships have zero influence over moderation decisions or scores.</li>
+        </ul>
+
+        <h2>2. Fair Moderation &amp; Employer Right-of-Reply</h2>
+        <ul>
+          <li>Positive and critical submissions go through the same moderation rules—we screen for spam, abuse, personal identifiers, and coordinated manipulation.</li>
+          <li>Anonymous accounts reflect individual firsthand perspectives and cannot be guaranteed as independently verified facts.</li>
+          <li>Employers may report privacy violations or factual errors and—in the live platform—will be able to post a clearly labeled official response alongside stories, rather than suppressing criticism.</li>
+        </ul>
+
+        <h2>3. Privacy &amp; Responsible Data Use</h2>
+        <ul>
+          <li><strong>Private verification:</strong> Email addresses are used only for verification and abuse prevention; they are never published and are excluded from external datasets.</li>
+          <li><strong>Separate consent:</strong> Permission to include suitably anonymized stories in external HR research or AI datasets is strictly optional and separate from publishing a story.</li>
+          <li><strong>Production readiness:</strong> Before launch, the live platform will include a full Privacy Notice (GDPR/KVKK aligned), a contributor deletion/withdrawal process, encrypted verification handling, and documented moderation guidelines.</li>
+        </ul>
+
+        <div class="row row-left" style="margin-top:20px">
+          <button type="button" data-go="share">Share your story</button>
+          <button type="button" class="alt" data-go="rankings">See ranking methodology</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARE A STORY -->
+    <section id="share" hidden>
+      <div class="panel">
+        <h1>Share Your Story</h1>
+        <p class="muted">Describe your firsthand experience interviewing with or working at a hotel, resort, or hospitality employer. No account or public name is required.</p>
+
+        <form id="form">
+          <div class="field">
+            <label for="email">Email for verification *</label>
+            <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+            <p class="small muted" style="margin-top:6px">Never shown publicly or included in external datasets. In this local prototype, no verification email is sent and your address is masked locally.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="lang">Submission language</label>
+              <select id="lang">
+                <option value="en">English</option>
+                <option value="tr">Türkçe</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="ar">العربية</option>
+                <option value="hi">हिन्दी</option>
+                <option value="zh">中文</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="type">Experience type *</label>
+              <select id="type" required>
+                <option>Interview</option>
+                <option>Current employee</option>
+                <option>Former employee</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sector">Hospitality workplace type *</label>
+              <select id="sector" required>
+                <option value="">Choose workplace type</option>
+                <option>Hotel</option>
+                <option>Resort</option>
+                <option>Hotel management company</option>
+                <option>Restaurant or food service</option>
+                <option>Other hospitality business</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="company">Hotel, property, or employer *</label>
+              <input id="company" required maxlength="120" placeholder="e.g., Harbor View Hotel">
+            </div>
+
+            <div class="field">
+              <label for="country">Country *</label>
+              <input id="country" list="country-list" required maxlength="80" placeholder="Select or type a country">
+              <datalist id="country-list">
+                <option value="Australia"></option>
+                <option value="Austria"></option>
+                <option value="Canada"></option>
+                <option value="Croatia"></option>
+                <option value="Egypt"></option>
+                <option value="France"></option>
+                <option value="Germany"></option>
+                <option value="Greece"></option>
+                <option value="India"></option>
+                <option value="Indonesia"></option>
+                <option value="Italy"></option>
+                <option value="Japan"></option>
+                <option value="Maldives"></option>
+                <option value="Mexico"></option>
+                <option value="Netherlands"></option>
+                <option value="Portugal"></option>
+                <option value="Qatar"></option>
+                <option value="Saudi Arabia"></option>
+                <option value="Singapore"></option>
+                <option value="Spain"></option>
+                <option value="Switzerland"></option>
+                <option value="Thailand"></option>
+                <option value="Turkey"></option>
+                <option value="United Arab Emirates"></option>
+                <option value="United Kingdom"></option>
+                <option value="United States"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="position">Position / Role *</label>
+              <input id="position" required maxlength="100" placeholder="e.g., Front Office Agent">
+            </div>
+
+            <div class="field">
+              <label for="timeframe">When did this happen? *</label>
+              <select id="timeframe" required>
+                <option value="">Choose year</option>
+                <option>2026</option>
+                <option>2025</option>
+                <option>2024</option>
+                <option>2023</option>
+                <option>2022 or earlier</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rating">Overall experience *</label>
+              <select id="rating" required>
+                <option value="">Choose rating</option>
+                <option value="5">5 / 5 — Excellent</option>
+                <option value="4">4 / 5 — Good</option>
+                <option value="3">3 / 5 — Mixed</option>
+                <option value="2">2 / 5 — Poor</option>
+                <option value="1">1 / 5 — Very poor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label for="recommend">Would you recommend this employer or interview process?</label>
+            <select id="recommend">
+              <option>Not sure</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="text">Tell your story *</label>
+            <textarea id="text" rows="7" minlength="30" maxlength="5000" required placeholder="What happened? What worked well, and what could be improved?"></textarea>
+            <div class="char-row small muted">
+              <span id="translation-note">English is the public default; automatic translation will run on the live platform.</span>
+              <span id="char-count">0 / 5,000 (min 30)</span>
+            </div>
+          </div>
+
+          <div class="notice">
+            Please avoid personal names, email addresses, phone numbers, abusive language, or details that could identify private individuals. Share only your truthful, firsthand experience.
+          </div>
+
+          <label class="check-label">
+            <input id="research" type="checkbox">
+            <span>I separately permit my suitably anonymized story to be considered for external HR research and AI datasets.</span>
+          </label>
+          <p class="small muted">Optional and not required to submit. This prototype does not transmit or license any data.</p>
+
+          <button type="submit" style="margin-top:8px">Submit for review</button>
+          <div id="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="panel" id="queue-panel" hidden>
+        <div class="row row-between" style="margin-bottom:10px">
+          <h2 style="margin:0">Local Demo Moderation Queue (<span id="queue-count">0</span>)</h2>
+          <button type="button" class="danger-soft" id="clear-queue">Clear local demo queue</button>
+        </div>
+        <p class="small muted">Visible only in your browser for review testing. Nothing has been sent to a server.</p>
+        <div id="queue-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    HireTales · Real Stories. Better Workplaces. · Review Prototype · Sample stories are fictional · No live publishing, email verification, translation, or moderation
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const SECTIONS = ['home', 'rankings', 'mission', 'promise', 'share'];
+    const STORAGE_KEY = 'hiretales_demo_queue';
+
+    const demo = [
+      {
+        company: 'Harbor View Hotel (fictional)',
+        sector: 'Hotel',
+        position: 'Front Office Agent',
+        country: 'Spain',
+        timeframe: '2026',
+        type: 'Interview',
+        rating: 4,
+        recommend: 'Yes',
+        text: 'The process had two stages. The recruiter explained the role and shift structure clearly, though the final decision took longer than expected.'
+      },
+      {
+        company: 'Mountain Resort (fictional)',
+        sector: 'Resort',
+        position: 'Food & Beverage Supervisor',
+        country: 'Switzerland',
+        timeframe: '2025',
+        type: 'Former employee',
+        rating: 3,
+        recommend: 'Not sure',
+        text: 'Onboarding training was helpful and colleagues were supportive. Peak-season shift planning and overtime communication could have been much clearer.'
+      },
+      {
+        company: 'City Suites (fictional)',
+        sector: 'Hotel',
+        position: 'Housekeeping Associate',
+        country: 'United Arab Emirates',
+        timeframe: '2026',
+        type: 'Current employee',
+        rating: 4,
+        recommend: 'Yes',
+        text: 'Strong peer support and fair meal benefits. More consistent performance feedback from management would make the workplace even better.'
+      }
+    ];
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const maskEmail = email => {
+      const parts = email.split('@');
+      if (parts.length !== 2) return '***';
+      const local = parts[0];
+      return (local.length > 1 ? local[0] + '***' : '*') + '@' + parts[1];
+    };
+
+    function show(id, pushHash = true) {
+      const target = SECTIONS.includes(id) ? id : 'home';
+      SECTIONS.forEach(x => { $(x).hidden = x !== target; });
+      document.querySelectorAll('nav [data-go]').forEach(el => {
+        if (el.dataset.go === target && el.tagName === 'BUTTON') {
+          el.setAttribute('aria-current', 'page');
+        } else {
+          el.removeAttribute('aria-current');
+        }
+      });
+      if (pushHash && location.hash !== '#' + target) {
+        history.pushState(null, '', '#' + target);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        show(el.dataset.go, true);
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      show(location.hash.replace('#', ''), false);
+    });
+
+    function renderStories() {
+      const q = $('search').value.trim().toLowerCase();
+      const k = $('kind').value;
+      const s = $('sectorFilter').value;
+      const sort = $('sort').value;
+
+      let list = demo.filter(x => {
+        const hay = `${x.company} ${x.position} ${x.country} ${x.sector} ${x.text}`.toLowerCase();
+        return (!q || hay.includes(q)) && (!k || x.type === k) && (!s || x.sector === s);
+      });
+
+      if (sort === 'highest') list.sort((a, b) => b.rating - a.rating);
+      else if (sort === 'lowest') list.sort((a, b) => a.rating - b.rating);
+      else list.sort((a, b) => String(b.timeframe).localeCompare(String(a.timeframe)));
+
+      $('story-count').textContent = `${list.length} sample ${list.length === 1 ? 'story' : 'stories'}`;
+      $('stories').innerHTML = list.map(x => `
+        <article class="story">
+          <div class="story-head">
+            <div class="story-tags">
+              <span class="tag">Fictional sample · ${esc(x.type)}</span>
+              <span class="tag neutral">${esc(x.sector)}</span>
+              ${x.recommend && x.recommend !== 'Not sure' ? `<span class="tag neutral">Recommends: ${esc(x.recommend)}</span>` : ''}
+            </div>
+            <span class="tag rating" aria-label="Rating ${x.rating} out of 5">★ ${x.rating} / 5</span>
+          </div>
+          <h3>${esc(x.company)}</h3>
+          <p class="story-meta">${esc(x.position)} · ${esc(x.country)} · ${esc(x.timeframe)}</p>
+          <p>${esc(x.text)}</p>
+        </article>
+      `).join('') || '<p class="muted" style="padding:12px 0">No matching sample stories. Try broadening your search or filters.</p>';
+    }
+
+    ['search', 'kind', 'sectorFilter', 'sort'].forEach(id => {
+      $(id).addEventListener('input', renderStories);
+      $(id).addEventListener('change', renderStories);
+    });
+
+    // Language RTL & character counter
+    $('lang').addEventListener('change', () => {
+      $('text').dir = $('lang').value === 'ar' ? 'rtl' : 'ltr';
+    });
+
+    function updateCharCount() {
+      const len = $('text').value.length;
+      const el = $('char-count');
+      el.textContent = `${len.toLocaleString()} / 5,000 (min 30)`;
+      el.className = len >= 30 ? 'char-ok' : '';
+    }
+    $('text').addEventListener('input', updateCharCount);
+
+    // Local demo moderation queue
+    function getQueue() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderQueue() {
+      const items = getQueue();
+      $('queue-count').textContent = items.length;
+      $('queue-panel').hidden = items.length === 0;
+      $('queue-list').innerHTML = items.slice().reverse().map(x => `
+        <article class="story">
+          <div class="story-head">
+            <div class="story-tags">
+              <span class="tag pending">Pending moderation (local demo)</span>
+              <span class="tag">${esc(x.type)}</span>
+              <span class="tag neutral">${esc(x.sector)}</span>
+              <span class="tag neutral">Lang: ${esc(x.language.toUpperCase())}</span>
+            </div>
+            <span class="tag rating">★ ${esc(x.rating)} / 5</span>
+          </div>
+          <h3>${esc(x.company)}</h3>
+          <p class="story-meta">${esc(x.position)} · ${esc(x.country)} · ${esc(x.timeframe)} · Verifier: ${esc(x.emailMasked)}</p>
+          <p>${esc(x.text)}</p>
+          <p class="small muted" style="margin:0">Recommends: ${esc(x.recommend)} · Optional research/AI consent: ${x.researchConsent ? 'Yes' : 'No'}</p>
+        </article>
+      `).join('');
+    }
+
+    $('clear-queue').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      renderQueue();
+      $('status').innerHTML = '<p class="notice">Local demo queue cleared.</p>';
+    });
+
+    $('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = $('text').value.trim();
+
+      if (/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(text)) {
+        $('status').innerHTML = '<p class="notice">Please remove email addresses from your story before submitting.</p>';
+        return;
+      }
+      if (/(?:\+?\d[\d\s\-().]{6,}\d)/.test(text)) {
+        $('status').innerHTML = '<p class="notice">It looks like your story may contain a phone number. Please remove contact details before submitting.</p>';
+        return;
+      }
+
+      const entry = {
+        emailMasked: maskEmail($('email').value.trim()),
+        language: $('lang').value,
+        type: $('type').value,
+        sector: $('sector').value,
+        company: $('company').value.trim(),
+        country: $('country').value.trim(),
+        position: $('position').value.trim(),
+        timeframe: $('timeframe').value,
+        rating: $('rating').value,
+        recommend: $('recommend').value,
+        text,
+        researchConsent: $('research').checked
+      };
+
+      try {
+        const items = getQueue();
+        items.push(entry);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        $('status').innerHTML = '<p class="success">Saved locally to the demo moderation queue below. No verification email was sent and nothing was published.</p>';
+        $('form').reset();
+        $('text').dir = 'ltr';
+        updateCharCount();
+        renderQueue();
+      } catch {
+        $('status').innerHTML = '<p class="notice">Browser storage is unavailable. Nothing was submitted.</p>';
+      }
+    });
+
+    // Init
+    show(location.hash.replace('#', '') || 'home', false);
+    renderStories();
+    renderQueue();
+    updateCharCount();
+  </script>
+</body>
+</html>
