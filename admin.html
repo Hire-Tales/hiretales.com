@@ -345,7 +345,7 @@
 
         if (action === 'reject_email' && item.verifier_email) {
           $('mod-msg').textContent = 'Story rejected. Sending automated email...';
-          const { data: fnData, error: fnErr } = await sb.functions.invoke('send-rejection-email', {
+          const { data: fnData, error: fnErr } = await sb.functions.invoke('dynamic-endpoint', {
             body: {
               to: item.verifier_email,
               company: item.company,
@@ -356,7 +356,7 @@
           });
           await loadStories();
           if (fnErr || fnData?.error) {
-            $('mod-msg').textContent = `Story rejected, but auto-email failed (${fnErr?.message || fnData?.error}). Make sure the send-rejection-email Edge Function & RESEND_API_KEY are deployed.`;
+            $('mod-msg').textContent = `Story rejected, but auto-email failed (${fnErr?.message || fnData?.error}).`;
           } else {
             $('mod-msg').textContent = `Story rejected and automated email sent to ${item.verifier_email}.`;
           }
