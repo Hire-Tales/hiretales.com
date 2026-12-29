@@ -90,6 +90,18 @@
       gap: 2px;
     }
     .lang-menu[hidden] { display: none !important; }
+    .lang-btn-full {
+      width: 100%;
+      justify-content: space-between;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 400;
+      border-color: #c3d0df;
+      background: #fff;
+      color: var(--ink);
+    }
+    .lang-btn-full .lang-btn-inner { display: inline-flex; align-items: center; gap: 9px; }
+    .lang-menu-full { left: 0; right: 0; max-height: 240px; overflow-y: auto; }
     .lang-opt {
       width: 100%;
       justify-content: flex-start;
@@ -509,7 +521,8 @@
         <ul>
           <li><strong>Private verification:</strong> Email addresses are used only for verification and abuse prevention; they are never published and are excluded from external datasets.</li>
           <li><strong>Separate consent:</strong> Permission to include suitably anonymized stories in external HR research or AI datasets is strictly optional and separate from publishing a story.</li>
-          <li><strong>Production readiness:</strong> Before launch, the live platform will include a full Privacy Notice (GDPR/KVKK aligned), a contributor deletion/withdrawal process, encrypted verification handling, and documented moderation guidelines.</li>
+          <li><strong>Right to delete your story:</strong> Changed your mind after submitting? You can request permanent deletion of your story at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same verification email address you used to submit it.</li>
+          <li><strong>Privacy &amp; compliance:</strong> We are committed to GDPR/KVKK-aligned data handling, private verification storage, and transparent moderation guidelines.</li>
         </ul>
 
         <div class="row row-left" style="margin-top:20px">
@@ -529,24 +542,23 @@
           <div class="field">
             <label for="email">Email for verification *</label>
             <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-            <p class="small muted" style="margin-top:6px">Never shown publicly or included in external datasets. Used solely for verification, moderation, and abuse prevention.</p>
+            <p class="small muted" style="margin-top:6px">Never shown publicly or included in external datasets. Used solely for verification, moderation, abuse prevention, and confirming any future deletion request (email <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a> from this same address if you ever want your story removed).</p>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label for="lang">Submission language</label>
-              <select id="lang">
-                <option value="en">🇬🇧 English</option>
-                <option value="tr">🇹🇷 Türkçe</option>
-                <option value="de">🇩🇪 Deutsch</option>
-                <option value="fr">🇫🇷 Français</option>
-                <option value="es">🇪🇸 Español</option>
-                <option value="it">🇮🇹 Italiano</option>
-                <option value="pt">🇵🇹 Português</option>
-                <option value="ar">🇸🇦 العربية</option>
-                <option value="hi">🇮🇳 हिन्दी</option>
-                <option value="zh">🇨🇳 中文</option>
-              </select>
+              <label for="form-lang-btn">Submission language</label>
+              <input type="hidden" id="lang" value="en">
+              <div class="lang-menu-wrap">
+                <button type="button" id="form-lang-btn" class="lang-btn lang-btn-full" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="lang-btn-inner">
+                    <span id="form-lang-flag"></span>
+                    <span id="form-lang-label">English</span>
+                  </span>
+                  <span aria-hidden="true" style="font-size:11px;opacity:.7">▾</span>
+                </button>
+                <div id="form-lang-menu" class="lang-menu lang-menu-full" role="listbox" aria-label="Choose submission language" hidden></div>
+              </div>
             </div>
             <div class="field">
               <label for="type">Experience type *</label>
@@ -570,7 +582,9 @@
             </div>
             <div class="field">
               <label for="company">Hotel, property, or employer *</label>
-              <input id="company" required maxlength="120" placeholder="e.g., Harbor View Hotel">
+              <input id="company" list="property-list" required maxlength="120" placeholder="Full property name, e.g., Hilton Istanbul Bosphorus">
+              <datalist id="property-list"></datalist>
+              <p id="company-hint" class="small muted" style="margin-top:5px">Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).</p>
             </div>
 
             <div class="field">
@@ -663,14 +677,48 @@
           <p class="small muted">Optional and not required to submit. Public posting and external dataset consent are separate choices.</p>
 
           <button type="submit" id="submit-btn" style="margin-top:8px">Submit for review</button>
+          <p class="small muted" style="margin-top:10px">By submitting, you agree to our <a href="#legal" data-go="legal" style="color:var(--mint-dark);font-weight:600;text-decoration:underline">Privacy Notice &amp; Terms of Use</a>.</p>
           <div id="status" aria-live="polite"></div>
         </form>
+      </div>
+    </section>
+
+    <!-- PRIVACY & TERMS -->
+    <section id="legal" hidden>
+      <div class="panel">
+        <h1>Privacy Notice &amp; Terms of Use</h1>
+        <p class="small muted">Last updated: December 29, 2026 · Contact: <a href="mailto:contact@hiretales.com" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a></p>
+
+        <h2>Privacy Notice (GDPR &amp; KVKK Aligned)</h2>
+        <ul>
+          <li><strong>What we collect:</strong> When you submit a story, we collect the public workplace details you enter (workplace type, employer/property name, country, role, timeframe, rating, recommendation, language, and story text) plus your private verification email address and your optional research/AI dataset preference.</li>
+          <li><strong>How we use your email:</strong> Your verification email is used strictly for moderation, abuse prevention, and confirming any future deletion or consent-withdrawal request. It is <strong>never</strong> published publicly, sold, or included in external datasets.</li>
+          <li><strong>Storage &amp; security:</strong> Submissions are stored in a secured database with strict access controls so only authorized HireTales moderators can review pending stories or access verification emails.</li>
+          <li><strong>Optional research/AI dataset consent:</strong> Public posting and optional inclusion of suitably anonymized stories in external HR research or AI datasets are separate choices. Opting in is never required to submit a story.</li>
+          <li><strong>Your rights (access, deletion &amp; withdrawal):</strong> You may request permanent deletion of your story or withdraw optional dataset consent at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same email address used to submit it.</li>
+        </ul>
+
+        <h2>Terms of Use &amp; Community Guidelines</h2>
+        <ul>
+          <li><strong>Firsthand, truthful accounts only:</strong> Stories must reflect your own genuine interview or employment experience.</li>
+          <li><strong>No personal identifiers or abuse:</strong> Do not include private individuals' full names, email addresses, phone numbers, hate speech, harassment, threats, or confidential business/trade secrets.</li>
+          <li><strong>Moderation &amp; independence:</strong> All stories are reviewed before publication. HireTales may reject or remove content that violates these guidelines. Employers and advertisers can never pay to influence rankings or remove legitimate criticism.</li>
+          <li><strong>Reporting concerns:</strong> Employers or individuals who believe a published story contains private personal data or factual inaccuracies may contact <a href="mailto:contact@hiretales.com?subject=Content%20Review%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> for review.</li>
+          <li><strong>Disclaimer:</strong> Published stories represent the personal opinions and firsthand perspectives of anonymous contributors and are not independently verified statements of fact by HireTales.</li>
+        </ul>
+
+        <div class="row row-left" style="margin-top:20px">
+          <button type="button" data-go="home">Back to Home</button>
+          <button type="button" class="alt" data-go="share">Share a Story</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories · Contact: contact@hiretales.com
+    HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories ·
+    <a href="#legal" data-go="legal" style="color:var(--navy);font-weight:600;text-decoration:underline">Privacy &amp; Terms</a> ·
+    <a href="mailto:contact@hiretales.com" style="color:var(--navy);font-weight:600;text-decoration:underline">contact@hiretales.com</a>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -680,7 +728,7 @@
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     const $ = id => document.getElementById(id);
-    const SECTIONS = ['home', 'rankings', 'mission', 'promise', 'share'];
+    const SECTIONS = ['home', 'rankings', 'mission', 'promise', 'share', 'legal'];
 
     const sampleStories = [
       {
@@ -755,8 +803,68 @@
       show(location.hash.replace('#', ''), false);
     });
 
+    const SEED_PROPERTIES = [
+      'Hilton Istanbul Bosphorus', 'Hilton Istanbul Bomonti Hotel & Conference Center', 'Conrad Istanbul Bosphorus',
+      'DoubleTree by Hilton Istanbul - Moda', 'DoubleTree by Hilton Istanbul - Piyalepasa', 'Hampton by Hilton Istanbul',
+      'JW Marriott Hotel Istanbul Bosphorus', 'The Ritz-Carlton, Istanbul', 'Sheraton Istanbul Center',
+      'W Istanbul', 'Four Seasons Hotel Istanbul at the Bosphorus', 'Four Seasons Hotel Istanbul at Sultanahmet',
+      'Swissotel The Bosphorus, Istanbul', 'Raffles Istanbul', 'Fairmont Quasar Istanbul',
+      'Sofitel Istanbul Taksim', 'Novotel Istanbul Bosphorus', 'Grand Hyatt Istanbul', 'Park Hyatt Istanbul - Macka Palas',
+      'InterContinental Istanbul', 'Crowne Plaza Istanbul', 'Mandarin Oriental Bosphorus, Istanbul',
+      'Ciragan Palace Kempinski Istanbul', 'Shangri-La Bosphorus, Istanbul', 'Radisson Blu Hotel, Istanbul Sisli',
+      'Rixos Tersane Istanbul', 'Rixos Premium Belek', 'Maxx Royal Belek Golf Resort',
+      'Burj Al Arab Jumeirah', 'Atlantis, The Palm Dubai', 'Four Seasons Resort Dubai at Jumeirah Beach',
+      'The Ritz-Carlton, Dubai', 'Hilton London Metropole', 'The Savoy, London', 'Marriott Marquis New York'
+    ];
+
+    const MULTI_BRAND_CHAINS = [
+      'hilton', 'marriott', 'hyatt', 'accor', 'ihg', 'radisson', 'sheraton', 'westin',
+      'doubletree', 'holiday inn', 'novotel', 'ibis', 'rixos', 'four seasons', 'kempinski',
+      'intercontinental', 'crowne plaza', 'ritz-carlton', 'ritz carlton', 'fairmont',
+      'sofitel', 'swissotel', 'swissôtel', 'wyndham', 'ramada', 'mercure', 'movenpick', 'mövenpick'
+    ];
+
+    function populatePropertyDatalist() {
+      const seen = new Map();
+      const add = name => {
+        if (!name || name.includes('(fictional)')) return;
+        const clean = name.trim();
+        if (clean && !seen.has(clean.toLowerCase())) seen.set(clean.toLowerCase(), clean);
+      };
+      allStories.forEach(x => add(x.company));
+      SEED_PROPERTIES.forEach(add);
+      $('property-list').innerHTML = Array.from(seen.values())
+        .sort((a, b) => a.localeCompare(b))
+        .map(n => `<option value="${esc(n)}"></option>`)
+        .join('');
+    }
+
+    function checkCompanyAmbiguity() {
+      const val = $('company').value.trim();
+      const hint = $('company-hint');
+      if (!val) {
+        hint.className = 'small muted';
+        hint.innerHTML = 'Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).';
+        return;
+      }
+      const lower = val.toLowerCase();
+      const words = val.split(/\s+/).filter(Boolean);
+      const matchesChain = MULTI_BRAND_CHAINS.some(b => lower === b || lower.startsWith(b + ' '));
+      if (matchesChain && words.length <= 2) {
+        hint.className = 'small';
+        hint.style.color = '#7c4d03';
+        hint.innerHTML = '<strong>Please be more specific:</strong> This brand has multiple properties &amp; sub-brands. Add the exact property or district (e.g., <em>Hilton Istanbul Bosphorus</em> or <em>DoubleTree by Hilton Istanbul – Moda</em>).';
+      } else {
+        hint.className = 'small muted';
+        hint.style.color = '';
+        hint.innerHTML = 'Looks specific—thank you! Using the full property name helps keep stories and rankings accurate.';
+      }
+    }
+
+    $('company').addEventListener('input', checkCompanyAmbiguity);
+
     async function fetchLiveStories() {
-      if (!sb) { renderStories(); return; }
+      if (!sb) { populatePropertyDatalist(); renderStories(); return; }
       try {
         const { data, error } = await sb
           .from('public_stories')
@@ -767,6 +875,7 @@
           showingLive = true;
         }
       } catch {}
+      populatePropertyDatalist();
       renderStories();
     }
 
@@ -857,38 +966,67 @@
 
     let currentSiteLang = 'en';
 
-    function buildLangMenu() {
-      $('site-lang-menu').innerHTML = Object.entries(LANG_NAMES).map(([code, name]) => `
-        <button type="button" class="lang-opt" role="option" data-lang="${code}" aria-selected="${code === currentSiteLang}">
+    function renderLangOptions(menuEl, selectedCode, onPick) {
+      menuEl.innerHTML = Object.entries(LANG_NAMES).map(([code, name]) => `
+        <button type="button" class="lang-opt" role="option" data-lang="${code}" aria-selected="${code === selectedCode}">
           ${FLAGS[code]}<span>${name}</span>
         </button>
       `).join('');
-      $('site-lang-menu').querySelectorAll('[data-lang]').forEach(btn => {
+      menuEl.querySelectorAll('[data-lang]').forEach(btn => {
         btn.addEventListener('click', () => {
-          applySiteLang(btn.dataset.lang, true);
-          closeLangMenu();
+          onPick(btn.dataset.lang);
+          closeLangMenus();
         });
       });
     }
 
-    function closeLangMenu() {
+    function setFormLang(code) {
+      const lang = LANG_NAMES[code] ? code : 'en';
+      $('lang').value = lang;
+      $('form-lang-flag').innerHTML = FLAGS[lang];
+      $('form-lang-label').textContent = LANG_NAMES[lang];
+      $('text').dir = lang === 'ar' ? 'rtl' : 'ltr';
+      renderLangOptions($('form-lang-menu'), lang, setFormLang);
+    }
+
+    function buildLangMenus() {
+      renderLangOptions($('site-lang-menu'), currentSiteLang, code => applySiteLang(code, true));
+      renderLangOptions($('form-lang-menu'), $('lang').value || currentSiteLang, setFormLang);
+    }
+
+    function closeLangMenus() {
       $('site-lang-menu').hidden = true;
       $('site-lang-btn').setAttribute('aria-expanded', 'false');
+      $('form-lang-menu').hidden = true;
+      $('form-lang-btn').setAttribute('aria-expanded', 'false');
     }
 
     $('site-lang-btn').addEventListener('click', e => {
       e.stopPropagation();
-      const open = !$('site-lang-menu').hidden;
-      $('site-lang-menu').hidden = open;
-      $('site-lang-btn').setAttribute('aria-expanded', String(!open));
+      const willOpen = $('site-lang-menu').hidden;
+      closeLangMenus();
+      if (willOpen) {
+        $('site-lang-menu').hidden = false;
+        $('site-lang-btn').setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    $('form-lang-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = $('form-lang-menu').hidden;
+      closeLangMenus();
+      if (willOpen) {
+        $('form-lang-menu').hidden = false;
+        $('form-lang-btn').setAttribute('aria-expanded', 'true');
+      }
     });
 
     document.addEventListener('click', e => {
-      if (!e.target.closest('.lang-menu-wrap')) closeLangMenu();
+      if (!e.target.closest('.lang-menu-wrap')) closeLangMenus();
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLangMenu();
+      if (e.key === 'Escape') closeLangMenus();
     });
 
     function applySiteLang(code, syncForm = true) {
@@ -896,10 +1034,9 @@
       currentSiteLang = lang;
       $('site-lang-flag').innerHTML = FLAGS[lang];
       $('site-lang-label').textContent = LANG_NAMES[lang];
-      if (syncForm) $('lang').value = lang;
+      if (syncForm) setFormLang(lang);
       document.documentElement.lang = lang;
-      $('text').dir = lang === 'ar' ? 'rtl' : 'ltr';
-      buildLangMenu();
+      buildLangMenus();
 
       const dict = I18N[lang] || I18N.en;
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -923,8 +1060,6 @@
 
       try { localStorage.setItem('hiretales_lang', lang); } catch {}
     }
-
-    $('lang').addEventListener('change', () => applySiteLang($('lang').value, false));
 
     function updateCharCount() {
       const len = $('text').value.length;
@@ -981,7 +1116,7 @@
         return;
       }
 
-      $('status').innerHTML = '<p class="success">Thank you! Your story has been submitted securely to our moderation queue. Once reviewed and approved, it will be published anonymously on HireTales.</p>';
+      $('status').innerHTML = '<div class="success"><strong>Thank you! Your story has been submitted securely to our moderation queue.</strong> Once reviewed and approved, it will be published anonymously on HireTales.<br><span class="small">Changed your mind? Email <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:inherit;font-weight:700;text-decoration:underline">contact@hiretales.com</a> from the same email address you used to submit, and we will permanently delete your story.</span></div>';
       const currentLang = currentSiteLang;
       $('form').reset();
       applySiteLang(currentLang, true);

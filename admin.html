@@ -215,6 +215,33 @@
 
     $('refresh-btn').addEventListener('click', loadStories);
 
+    const REJECT_REASONS = [
+      {
+        label: 'Personal name or identifying detail included',
+        guidance: 'To protect privacy (GDPR/KVKK), please remove any individual names, contact details, or uniquely identifying titles (such as "the GM" or a specific recruiter\'s name) and describe the experience without naming private individuals.'
+      },
+      {
+        label: 'Ambiguous hotel / property name',
+        guidance: 'Because this hotel group operates multiple properties and sub-brands, please specify the exact sub-brand and property/district name (for example, "Hilton Istanbul Bosphorus" or "DoubleTree by Hilton Istanbul - Moda").'
+      },
+      {
+        label: 'Unverified legal or criminal accusation',
+        guidance: 'HireTales publishes firsthand workplace and interview experiences, but we cannot publish unproven accusations of crimes, fraud, or illegal acts. Please rewrite your story focusing on your direct personal experience and observations.'
+      },
+      {
+        label: 'Abusive or non-constructive language',
+        guidance: 'We welcome honest, critical feedback, but ask that stories avoid insults or abusive language. Please rephrase your experience constructively so it helps other hospitality professionals.'
+      },
+      {
+        label: 'Too vague or missing context',
+        guidance: 'Please add a bit more concrete detail about what happened during your interview or employment—what worked well and what could be improved.'
+      },
+      {
+        label: 'Other (use custom note below)',
+        guidance: ''
+      }
+    ];
+
     async function loadStories() {
       if (!sb) return;
       $('mod-msg').textContent = 'Loading...';
@@ -230,7 +257,7 @@
       }
       $('mod-msg').textContent = `${data.length} ${currentStatus} ${data.length === 1 ? 'story' : 'stories'}`;
       $('list').innerHTML = data.map(x => `
-        <article class="story">
+        <article class="story" data-card="${esc(x.id)}">
           <div class="row between" style="margin-bottom:6px">
             <div class="row">
               <span class="tag ${esc(x.status)}">${esc(x.status.toUpperCase())}</span>
@@ -241,40 +268,105 @@
             </div>
             <span class="small muted">${new Date(x.created_at).toLocaleString()}</span>
           </div>
-          <h2>${esc(x.company)}</h2>
+          <div style="margin:8px 0 6px">
+            <label class="small muted" style="margin-bottom:4px">Standardized Hotel / Property Name (editable before approving)</label>
+            <input type="text" class="company-edit" value="${esc(x.company)}" style="margin-bottom:4px;font-weight:700;color:var(--navy)">
+          </div>
           <p class="small muted" style="margin:0 0 8px">
             ${esc(x.position)} · ${esc(x.country)} · ${esc(x.timeframe)} · Recommends: ${esc(x.recommend)}<br>
             Verifier email (private): <strong>${esc(x.verifier_email)}</strong> · Verified: ${x.email_verified ? 'Yes' : 'No'} · AI/Research opt-in: ${x.research_consent ? 'Yes' : 'No'}
           </p>
           <p style="white-space:pre-wrap;margin:8px 0 12px">${esc(x.story_text)}</p>
+          ${x.moderation_note ? `<div class="notice" style="margin:8px 0 12px"><strong>Moderation note:</strong> ${esc(x.moderation_note)}</div>` : ''}
+          ${x.status !== 'rejected' ? `
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
+              <label class="small" style="margin-bottom:5px">If rejecting, choose a reason to help the storyteller rewrite &amp; resubmit:</label>
+              <select class="reject-reason" style="width:100%;padding:8px 10px;border:1px solid #c3d0df;border-radius:8px;font:inherit;margin-bottom:8px;background:#fff">
+                ${REJECT_REASONS.map((r, i) => `<option value="${i}">${esc(r.label)}</option>`).join('')}
+              </select>
+              <input type="text" class="reject-custom" placeholder="Optional extra note for the storyteller (included in rewrite email)" style="margin-bottom:0">
+            </div>
+          ` : ''}
           <div class="row">
             ${x.status !== 'approved' ? `<button type="button" class="approve" data-act="approved" data-id="${esc(x.id)}">Approve &amp; Publish</button>` : ''}
-            ${x.status !== 'rejected' ? `<button type="button" class="reject" data-act="rejected" data-id="${esc(x.id)}">Reject</button>` : ''}
+            ${x.status !== 'rejected' ? `<button type="button" class="reject" data-act="reject_email" data-id="${esc(x.id)}">Reject &amp; Email Rewrite Invite</button>` : ''}
+            ${x.status !== 'rejected' ? `<button type="button" class="tab" data-act="rejected" data-id="${esc(x.id)}">Reject (No Email)</button>` : ''}
             <button type="button" class="danger" data-act="delete" data-id="${esc(x.id)}">Delete permanently</button>
           </div>
         </article>
       `).join('') || '<p class="muted">No stories in this queue.</p>';
 
       $('list').querySelectorAll('[data-act]').forEach(btn => {
-        btn.addEventListener('click', () => moderate(btn.dataset.id, btn.dataset.act));
+        btn.addEventListener('click', () => {
+          const item = data.find(d => d.id === btn.dataset.id);
+          moderate(item, btn.dataset.act);
+        });
       });
     }
 
-    async function moderate(id, action) {
-      if (!sb) return;
+    async function moderate(item, action) {
+      if (!sb || !item) return;
+      const card = document.querySelector(`[data-card="${CSS.escape(item.id)}"]`);
+
       if (action === 'delete') {
         if (!confirm('Permanently delete this story?')) return;
-        const { error } = await sb.from('stories').delete().eq('id', id);
+        const { error } = await sb.from('stories').delete().eq('id', item.id);
         if (error) alert('Delete failed: ' + error.message);
         else loadStories();
         return;
       }
-      const { error } = await sb
-        .from('stories')
-        .update({ status: action, moderated_at: new Date().toISOString() })
-        .eq('id', id);
-      if (error) alert('Update failed: ' + error.message);
-      else loadStories();
+
+      if (action === 'approved') {
+        const cleanCompany = card?.querySelector('.company-edit')?.value.trim() || item.company;
+        const { error } = await sb
+          .from('stories')
+          .update({ status: 'approved', company: cleanCompany, moderated_at: new Date().toISOString() })
+          .eq('id', item.id);
+        if (error) alert('Approve failed: ' + error.message);
+        else loadStories();
+        return;
+      }
+
+      if (action === 'rejected' || action === 'reject_email') {
+        const idx = Number(card?.querySelector('.reject-reason')?.value ?? 0);
+        const preset = REJECT_REASONS[idx] || REJECT_REASONS[0];
+        const custom = card?.querySelector('.reject-custom')?.value.trim() || '';
+        const note = [preset.label, custom].filter(Boolean).join(' — ');
+
+        const { error } = await sb
+          .from('stories')
+          .update({ status: 'rejected', moderation_note: note, moderated_at: new Date().toISOString() })
+          .eq('id', item.id);
+        if (error) {
+          alert('Reject failed: ' + error.message);
+          return;
+        }
+
+        if (action === 'reject_email' && item.verifier_email) {
+          const subject = encodeURIComponent(`Your HireTales Story (${item.company}) — Quick Revision Needed`);
+          const guidance = [preset.guidance, custom].filter(Boolean).join('\n\n');
+          const body = encodeURIComponent(
+`Hello,
+
+Thank you for taking the time to share your hospitality experience regarding "${item.company}" (${item.position}) on HireTales.
+
+Before we can publish your story, we noticed one item that needs a quick adjustment to meet our community & privacy guidelines:
+
+Reason: ${preset.label}
+${guidance ? '\n' + guidance + '\n' : ''}
+We genuinely value your voice and would love to publish your revised story! Whenever you're ready, you can submit an updated version here:
+https://hiretales.com/#share
+
+Thank you for helping build better hospitality workplaces.
+
+Warm regards,
+HireTales Moderation Team
+contact@hiretales.com`
+          );
+          window.location.href = `mailto:${item.verifier_email}?subject=${subject}&body=${body}`;
+        }
+        loadStories();
+      }
     }
 
     checkSession();
