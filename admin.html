@@ -1,0 +1,283 @@
+<!DOCTYPE html><html><head><style>html{font-family:'Google Sans Text Numerals','Google Sans Flex','Google Sans',sans-serif}button,input,select,textarea{font-family:inherit}</style></head><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>HireTales | Moderation Dashboard</title>
+  <style>
+    :root {
+      --navy: #12243a;
+      --ink: #17283c;
+      --muted: #46576b;
+      --bg: #e5edf3;
+      --surface: #f2f6fa;
+      --card: #fbfdfe;
+      --border: #cbd7e4;
+      --mint: #5cc9b4;
+      --mint-soft: #dff3ee;
+      --ok-bg: #e4f5ea;
+      --ok-text: #145e32;
+      --warn-bg: #fdf4dc;
+      --warn-border: #e6ca83;
+      --err-bg: #fdf2f2;
+      --err-text: #8f1d1d;
+      font: 15.5px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 850; font-size: 22px; color: var(--navy); text-decoration: none; }
+    .brand span { color: var(--mint); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 22px 0;
+      box-shadow: 0 2px 8px rgba(18, 36, 58, 0.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; color: var(--navy); }
+    h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    button {
+      border: 1px solid transparent;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button.approve { background: #145e32; }
+    button.reject { background: #9a3412; }
+    button.danger { background: var(--err-bg); color: var(--err-text); border-color: #f3c4c4; }
+    button.tab { background: transparent; color: var(--navy); border-color: var(--border); }
+    button.tab[aria-pressed="true"] { background: var(--mint-soft); border-color: #9dd9cb; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c3d0df;
+      border-radius: 8px;
+      font: inherit;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    label { display: block; font-weight: 650; margin-bottom: 5px; font-size: 14px; }
+    .story { border-top: 1px solid var(--border); padding: 18px 0; }
+    .story:first-child { border-top: 0; padding-top: 4px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--mint-soft);
+      color: var(--navy);
+    }
+    .tag.pending { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #5c4308; }
+    .tag.approved { background: var(--ok-bg); color: var(--ok-text); }
+    .tag.rejected { background: var(--err-bg); color: var(--err-text); }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="index.html" class="brand">HireTales<span>.</span> <span style="font-size:14px;font-weight:600;color:var(--muted)">Moderation</span></a>
+        <div class="row">
+          <span id="admin-email" class="small muted"></span>
+          <button type="button" id="logout-btn" class="tab" hidden>Sign out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="config-warning" class="notice" hidden>
+      <strong>Setup required:</strong> Replace <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in this file with your Supabase project credentials.
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <section id="login-panel" class="panel" style="max-width:440px;margin:40px auto">
+      <h1>Admin Sign In</h1>
+      <p class="muted small">Restricted to authorized HireTales moderators (<code>contact@hiretales.com</code>).</p>
+      <form id="login-form">
+        <label for="email">Admin Email</label>
+        <input id="email" type="email" required value="contact@hiretales.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" required placeholder="Your Supabase admin password">
+        <button type="submit">Sign in</button>
+        <div id="login-msg" class="small muted" style="margin-top:10px"></div>
+      </form>
+    </section>
+
+    <!-- MODERATION PANEL -->
+    <section id="mod-panel" class="panel" hidden>
+      <div class="row between" style="margin-bottom:14px">
+        <h1>Story Moderation Queue</h1>
+        <button type="button" id="refresh-btn" class="tab">Refresh</button>
+      </div>
+      <div class="row" style="margin-bottom:16px">
+        <button type="button" class="tab" data-status="pending" aria-pressed="true">Pending</button>
+        <button type="button" class="tab" data-status="unverified" aria-pressed="false">Unverified</button>
+        <button type="button" class="tab" data-status="approved" aria-pressed="false">Approved</button>
+        <button type="button" class="tab" data-status="rejected" aria-pressed="false">Rejected</button>
+      </div>
+      <div id="mod-msg" class="small muted" style="margin-bottom:10px"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://nklzwgapbjvnlzxizmzm.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_5GAZYKsYPzCuM7GcGhHfCg_ATOw2gbA';
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+    if (!configured) $('config-warning').hidden = false;
+
+    const sb = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let currentStatus = 'pending';
+
+    async function checkSession() {
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        $('login-panel').hidden = true;
+        $('mod-panel').hidden = false;
+        $('logout-btn').hidden = false;
+        $('admin-email').textContent = session.user.email;
+        loadStories();
+      } else {
+        $('login-panel').hidden = false;
+        $('mod-panel').hidden = true;
+        $('logout-btn').hidden = true;
+        $('admin-email').textContent = '';
+      }
+    }
+
+    $('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!sb) { $('login-msg').textContent = 'Add your Supabase URL and key first.'; return; }
+      $('login-msg').textContent = 'Signing in...';
+      const { error } = await sb.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+      if (error) {
+        $('login-msg').textContent = 'Sign-in failed: ' + error.message;
+      } else {
+        $('login-msg').textContent = '';
+        checkSession();
+      }
+    });
+
+    $('logout-btn').addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+      checkSession();
+    });
+
+    document.querySelectorAll('[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStatus = btn.dataset.status;
+        document.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        loadStories();
+      });
+    });
+
+    $('refresh-btn').addEventListener('click', loadStories);
+
+    async function loadStories() {
+      if (!sb) return;
+      $('mod-msg').textContent = 'Loading...';
+      const { data, error } = await sb
+        .from('stories')
+        .select('*')
+        .eq('status', currentStatus)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        $('mod-msg').textContent = 'Error loading stories: ' + error.message;
+        return;
+      }
+      $('mod-msg').textContent = `${data.length} ${currentStatus} ${data.length === 1 ? 'story' : 'stories'}`;
+      $('list').innerHTML = data.map(x => `
+        <article class="story">
+          <div class="row between" style="margin-bottom:6px">
+            <div class="row">
+              <span class="tag ${esc(x.status)}">${esc(x.status.toUpperCase())}</span>
+              <span class="tag">${esc(x.experience_type)}</span>
+              <span class="tag">${esc(x.sector)}</span>
+              <span class="tag">★ ${esc(x.rating)}/5</span>
+              <span class="tag">Lang: ${esc(x.language.toUpperCase())}</span>
+            </div>
+            <span class="small muted">${new Date(x.created_at).toLocaleString()}</span>
+          </div>
+          <h2>${esc(x.company)}</h2>
+          <p class="small muted" style="margin:0 0 8px">
+            ${esc(x.position)} · ${esc(x.country)} · ${esc(x.timeframe)} · Recommends: ${esc(x.recommend)}<br>
+            Verifier email (private): <strong>${esc(x.verifier_email)}</strong> · Verified: ${x.email_verified ? 'Yes' : 'No'} · AI/Research opt-in: ${x.research_consent ? 'Yes' : 'No'}
+          </p>
+          <p style="white-space:pre-wrap;margin:8px 0 12px">${esc(x.story_text)}</p>
+          <div class="row">
+            ${x.status !== 'approved' ? `<button type="button" class="approve" data-act="approved" data-id="${esc(x.id)}">Approve &amp; Publish</button>` : ''}
+            ${x.status !== 'rejected' ? `<button type="button" class="reject" data-act="rejected" data-id="${esc(x.id)}">Reject</button>` : ''}
+            <button type="button" class="danger" data-act="delete" data-id="${esc(x.id)}">Delete permanently</button>
+          </div>
+        </article>
+      `).join('') || '<p class="muted">No stories in this queue.</p>';
+
+      $('list').querySelectorAll('[data-act]').forEach(btn => {
+        btn.addEventListener('click', () => moderate(btn.dataset.id, btn.dataset.act));
+      });
+    }
+
+    async function moderate(id, action) {
+      if (!sb) return;
+      if (action === 'delete') {
+        if (!confirm('Permanently delete this story?')) return;
+        const { error } = await sb.from('stories').delete().eq('id', id);
+        if (error) alert('Delete failed: ' + error.message);
+        else loadStories();
+        return;
+      }
+      const { error } = await sb
+        .from('stories')
+        .update({ status: action, moderated_at: new Date().toISOString() })
+        .eq('id', id);
+      if (error) alert('Update failed: ' + error.message);
+      else loadStories();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
