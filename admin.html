@@ -147,6 +147,7 @@
         <button type="button" class="tab" data-status="approved" aria-pressed="false">Approved</button>
         <button type="button" class="tab" data-status="rejected" aria-pressed="false">Rejected</button>
       </div>
+      <div id="action-banner" class="notice" hidden></div>
       <div id="mod-msg" class="small muted" style="margin-bottom:10px"></div>
       <div id="list"></div>
     </section>
@@ -292,6 +293,7 @@
             ${x.status !== 'approved' ? `<button type="button" class="approve" data-act="approved" data-id="${esc(x.id)}">Approve &amp; Publish</button>` : ''}
             ${x.status !== 'rejected' ? `<button type="button" class="reject" data-act="reject_email" data-id="${esc(x.id)}">Reject &amp; Send Auto-Email</button>` : ''}
             ${x.status !== 'rejected' ? `<button type="button" class="tab" data-act="rejected" data-id="${esc(x.id)}">Reject (No Email)</button>` : ''}
+            ${x.status === 'rejected' ? `<button type="button" class="reject" data-act="resend_email" data-id="${esc(x.id)}">Resend Rejection Email</button>` : ''}
             <button type="button" class="danger" data-act="delete" data-id="${esc(x.id)}">Delete permanently</button>
           </div>
         </article>
@@ -303,6 +305,40 @@
           moderate(item, btn.dataset.act);
         });
       });
+    }
+
+    function showBanner(msg, ok = false) {
+      const b = $('action-banner');
+      b.hidden = false;
+      b.style.background = ok ? 'var(--ok-bg)' : 'var(--err-bg)';
+      b.style.borderColor = ok ? '#b6e3c6' : '#f3c4c4';
+      b.style.color = ok ? 'var(--ok-text)' : 'var(--err-text)';
+      b.textContent = msg;
+    }
+
+    async function sendRejectionEmail(item, reason, customNote) {
+      showBanner(`Sending automated email to ${item.verifier_email}...`, true);
+      const { data: fnData, error: fnErr } = await sb.functions.invoke('dynamic-endpoint', {
+        body: {
+          to: item.verifier_email,
+          company: item.company,
+          position: item.position,
+          reason: reason || 'Revision needed',
+          customNote: customNote || ''
+        }
+      });
+      if (fnErr || fnData?.error) {
+        let detail = fnData?.error || fnErr?.message || 'Unknown error';
+        try {
+          if (fnErr?.context && typeof fnErr.context.text === 'function') {
+            const raw = await fnErr.context.text();
+            if (raw) detail += ' — ' + raw;
+          }
+        } catch {}
+        showBanner(`Auto-email failed: ${detail}`, false);
+      } else {
+        showBanner(`Automated email sent to ${item.verifier_email} (Resend ID: ${fnData?.id || 'ok'}).`, true);
+      }
     }
 
     async function moderate(item, action) {
@@ -328,6 +364,12 @@
         return;
       }
 
+      if (action === 'resend_email') {
+        if (!item.verifier_email) { showBanner('No verifier email on this story.', false); return; }
+        await sendRejectionEmail(item, item.moderation_note || 'Revision needed', '');
+        return;
+      }
+
       if (action === 'rejected' || action === 'reject_email') {
         const idx = Number(card?.querySelector('.reject-reason')?.value ?? 0);
         const preset = REJECT_REASONS[idx] || REJECT_REASONS[0];
@@ -344,23 +386,7 @@
         }
 
         if (action === 'reject_email' && item.verifier_email) {
-          $('mod-msg').textContent = 'Story rejected. Sending automated email...';
-          const { data: fnData, error: fnErr } = await sb.functions.invoke('dynamic-endpoint', {
-            body: {
-              to: item.verifier_email,
-              company: item.company,
-              position: item.position,
-              reason: preset.label,
-              customNote: custom
-            }
-          });
-          await loadStories();
-          if (fnErr || fnData?.error) {
-            $('mod-msg').textContent = `Story rejected, but auto-email failed (${fnErr?.message || fnData?.error}).`;
-          } else {
-            $('mod-msg').textContent = `Story rejected and automated email sent to ${item.verifier_email}.`;
-          }
-          return;
+          await sendRejectionEmail(item, preset.label, custom);
         }
         loadStories();
       }
