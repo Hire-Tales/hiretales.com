@@ -290,7 +290,8 @@
             </div>
           ` : ''}
           <div class="row">
-            ${x.status !== 'approved' ? `<button type="button" class="approve" data-act="approved" data-id="${esc(x.id)}">Approve &amp; Publish</button>` : ''}
+            ${x.status !== 'approved' ? `<button type="button" class="approve" data-act="approved" data-id="${esc(x.id)}">Approve &amp; Translate (6 Langs)</button>` : ''}
+            ${x.status === 'approved' ? `<button type="button" class="tab" data-act="translate" data-id="${esc(x.id)}">${x.translations && Object.keys(x.translations).length >= 6 ? 'Re-translate (Gemini)' : 'Translate with Gemini'}</button>` : ''}
             ${x.status !== 'rejected' ? `<button type="button" class="reject" data-act="reject_email" data-id="${esc(x.id)}">Reject &amp; Send Auto-Email</button>` : ''}
             ${x.status !== 'rejected' ? `<button type="button" class="tab" data-act="rejected" data-id="${esc(x.id)}">Reject (No Email)</button>` : ''}
             ${x.status === 'rejected' ? `<button type="button" class="reject" data-act="resend_email" data-id="${esc(x.id)}">Resend Rejection Email</button>` : ''}
@@ -316,6 +317,30 @@
       b.textContent = msg;
     }
 
+    async function extractFnError(fnData, fnErr) {
+      let detail = fnData?.error || fnErr?.message || 'Unknown error';
+      try {
+        if (fnErr?.context && typeof fnErr.context.text === 'function') {
+          const raw = await fnErr.context.text();
+          if (raw) detail += ' — ' + raw;
+        }
+      } catch {}
+      return detail;
+    }
+
+    async function translateStory(item) {
+      showBanner(`Translating "${item.company}" into EN, TR, DE, IT, ES, FR with Gemini...`, true);
+      const { data: fnData, error: fnErr } = await sb.functions.invoke('translate-story', {
+        body: { id: item.id }
+      });
+      if (fnErr || fnData?.error) {
+        const detail = await extractFnError(fnData, fnErr);
+        showBanner(`Translation failed: ${detail}`, false);
+      } else {
+        showBanner(`Translated "${item.company}" into ${(fnData?.languages || []).join(', ').toUpperCase()}!`, true);
+      }
+    }
+
     async function sendRejectionEmail(item, reason, customNote) {
       showBanner(`Sending automated email to ${item.verifier_email}...`, true);
       const { data: fnData, error: fnErr } = await sb.functions.invoke('dynamic-endpoint', {
@@ -328,13 +353,7 @@
         }
       });
       if (fnErr || fnData?.error) {
-        let detail = fnData?.error || fnErr?.message || 'Unknown error';
-        try {
-          if (fnErr?.context && typeof fnErr.context.text === 'function') {
-            const raw = await fnErr.context.text();
-            if (raw) detail += ' — ' + raw;
-          }
-        } catch {}
+        const detail = await extractFnError(fnData, fnErr);
         showBanner(`Auto-email failed: ${detail}`, false);
       } else {
         showBanner(`Automated email sent to ${item.verifier_email} (Resend ID: ${fnData?.id || 'ok'}).`, true);
@@ -359,8 +378,18 @@
           .from('stories')
           .update({ status: 'approved', company: cleanCompany, moderated_at: new Date().toISOString() })
           .eq('id', item.id);
-        if (error) alert('Approve failed: ' + error.message);
-        else loadStories();
+        if (error) {
+          alert('Approve failed: ' + error.message);
+          return;
+        }
+        await translateStory({ ...item, company: cleanCompany });
+        loadStories();
+        return;
+      }
+
+      if (action === 'translate') {
+        await translateStory(item);
+        loadStories();
         return;
       }
 

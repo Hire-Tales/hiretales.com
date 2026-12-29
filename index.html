@@ -880,6 +880,8 @@
       renderStories();
     }
 
+    const showOriginalIds = new Set();
+
     function renderStories() {
       const q = $('search').value.trim().toLowerCase();
       const k = $('kind').value;
@@ -887,7 +889,8 @@
       const sort = $('sort').value;
 
       let list = allStories.filter(x => {
-        const hay = `${x.company} ${x.position} ${x.country} ${x.sector} ${x.story_text}`.toLowerCase();
+        const trText = x.translations?.[currentSiteLang] || '';
+        const hay = `${x.company} ${x.position} ${x.country} ${x.sector} ${x.story_text} ${trText}`.toLowerCase();
         return (!q || hay.includes(q)) && (!k || x.experience_type === k) && (!s || x.sector === s);
       });
 
@@ -897,21 +900,40 @@
 
       const label = showingLive ? 'approved' : 'sample';
       $('story-count').textContent = `${list.length} ${label} ${list.length === 1 ? 'story' : 'stories'}`;
-      $('stories').innerHTML = list.map(x => `
+      $('stories').innerHTML = list.map((x, idx) => {
+        const sid = x.id || `sample-${idx}`;
+        const origLang = (x.language || 'en').toLowerCase();
+        const translated = x.translations && x.translations[currentSiteLang];
+        const hasTranslation = Boolean(translated && origLang !== currentSiteLang);
+        const showingOrig = showOriginalIds.has(sid);
+        const displayText = hasTranslation && !showingOrig ? translated : x.story_text;
+
+        return `
         <article class="story">
           <div class="story-head">
             <div class="story-tags">
               <span class="tag">${x.isSample ? 'Fictional sample · ' : ''}${esc(x.experience_type)}</span>
               <span class="tag neutral">${esc(x.sector)}</span>
               ${x.recommend && x.recommend !== 'Not sure' ? `<span class="tag neutral">Recommends: ${esc(x.recommend)}</span>` : ''}
+              ${hasTranslation ? `<span class="tag neutral">${showingOrig ? `Original (${esc(origLang.toUpperCase())})` : `AI translated · Original: ${esc(origLang.toUpperCase())}`}</span>` : ''}
             </div>
             <span class="tag rating" aria-label="Rating ${x.rating} out of 5">★ ${esc(x.rating)} / 5</span>
           </div>
           <h3>${esc(x.company)}</h3>
           <p class="story-meta">${esc(x.position)} · ${esc(x.country)} · ${esc(x.timeframe)}</p>
-          <p style="white-space:pre-wrap">${esc(x.story_text)}</p>
-        </article>
-      `).join('') || '<p class="muted" style="padding:12px 0">No matching stories. Try broadening your search or filters.</p>';
+          <p style="white-space:pre-wrap">${esc(displayText)}</p>
+          ${hasTranslation ? `<button type="button" class="ghost small" data-toggle-orig="${esc(sid)}" style="padding:4px 8px;margin-top:2px;font-size:12.5px;color:var(--mint-dark)">${showingOrig ? `Show ${esc(LANG_NAMES[currentSiteLang])} translation` : `Show original (${esc(origLang.toUpperCase())})`}</button>` : ''}
+        </article>`;
+      }).join('') || '<p class="muted" style="padding:12px 0">No matching stories. Try broadening your search or filters.</p>';
+
+      $('stories').querySelectorAll('[data-toggle-orig]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.dataset.toggleOrig;
+          if (showOriginalIds.has(sid)) showOriginalIds.delete(sid);
+          else showOriginalIds.add(sid);
+          renderStories();
+        });
+      });
     }
 
     ['search', 'kind', 'sectorFilter', 'sort'].forEach(id => {
@@ -919,50 +941,68 @@
       $(id).addEventListener('change', renderStories);
     });
 
-    // Site-wide language switcher (top corner) synced with form language
+    // Site-wide 6-language switcher (EN, TR, DE, IT, ES, FR) synced with form language
     const I18N = {
       en: {
-        nav_home: 'Home',
-        nav_rankings: 'Rankings',
-        nav_mission: 'Our Mission',
-        nav_promise: 'Our Promise',
-        nav_share: 'Share a Story',
+        nav_home: 'Home', nav_rankings: 'Rankings', nav_mission: 'Our Mission', nav_promise: 'Our Promise', nav_share: 'Share a Story',
         hero_pill: 'Early Launch · Independently moderated · Stories publish after review',
         hero_h1: 'Real Stories.<br>Better Workplaces.',
         hero_lead: 'Independently moderated interview and workplace experiences from hotel, resort, and hospitality professionals.',
-        hero_cta_share: 'Share anonymously',
-        hero_cta_rankings: 'Explore rankings'
+        hero_cta_share: 'Share anonymously', hero_cta_rankings: 'Explore rankings'
       },
       tr: {
-        nav_home: 'Ana Sayfa',
-        nav_rankings: 'Sıralamalar',
-        nav_mission: 'Misyonumuz',
-        nav_promise: 'Sözümüz',
-        nav_share: 'Hikâye Paylaş',
+        nav_home: 'Ana Sayfa', nav_rankings: 'Sıralamalar', nav_mission: 'Misyonumuz', nav_promise: 'Sözümüz', nav_share: 'Hikâye Paylaş',
         hero_pill: 'Erken Yayın · Bağımsız moderasyon · Hikâyeler onay sonrası yayınlanır',
         hero_h1: 'Gerçek Hikâyeler.<br>Daha İyi İş Yerleri.',
         hero_lead: 'Otel, tatil köyü ve konaklama sektörü profesyonellerinden bağımsız olarak denetlenen mülakat ve iş yeri deneyimleri.',
-        hero_cta_share: 'Anonim paylaş',
-        hero_cta_rankings: 'Sıralamaları incele'
+        hero_cta_share: 'Anonim paylaş', hero_cta_rankings: 'Sıralamaları incele'
+      },
+      de: {
+        nav_home: 'Startseite', nav_rankings: 'Rankings', nav_mission: 'Unsere Mission', nav_promise: 'Unser Versprechen', nav_share: 'Geschichte teilen',
+        hero_pill: 'Früher Start · Unabhängig moderiert · Veröffentlichung nach Prüfung',
+        hero_h1: 'Echte Geschichten.<br>Bessere Arbeitsplätze.',
+        hero_lead: 'Unabhängig moderierte Bewerbungs- und Arbeitserfahrungen aus Hotels, Resorts und der Hotellerie.',
+        hero_cta_share: 'Anonym teilen', hero_cta_rankings: 'Rankings entdecken'
+      },
+      it: {
+        nav_home: 'Home', nav_rankings: 'Classifiche', nav_mission: 'La nostra missione', nav_promise: 'La nostra promessa', nav_share: 'Condividi una storia',
+        hero_pill: 'Lancio iniziale · Moderazione indipendente · Pubblicazione dopo verifica',
+        hero_h1: 'Storie Vere.<br>Ambienti di Lavoro Migliori.',
+        hero_lead: 'Esperienze di colloqui e lavoro moderate in modo indipendente da professionisti di hotel, resort e ospitalità.',
+        hero_cta_share: 'Condividi in anonimo', hero_cta_rankings: 'Esplora classifiche'
+      },
+      es: {
+        nav_home: 'Inicio', nav_rankings: 'Rankings', nav_mission: 'Nuestra Misión', nav_promise: 'Nuestra Promesa', nav_share: 'Compartir historia',
+        hero_pill: 'Lanzamiento inicial · Moderación independiente · Publicación tras revisión',
+        hero_h1: 'Historias Reales.<br>Mejores Lugares de Trabajo.',
+        hero_lead: 'Experiencias de entrevistas y trabajo moderadas de forma independiente por profesionales de hoteles y resorts.',
+        hero_cta_share: 'Compartir de forma anónima', hero_cta_rankings: 'Explorar rankings'
+      },
+      fr: {
+        nav_home: 'Accueil', nav_rankings: 'Classements', nav_mission: 'Notre Mission', nav_promise: 'Notre Promesse', nav_share: 'Partager une histoire',
+        hero_pill: 'Lancement initial · Modération indépendante · Publication après examen',
+        hero_h1: 'Vraies Histoires.<br>Meilleurs Lieux de Travail.',
+        hero_lead: 'Expériences d’entretien et de travail modérées en toute indépendance par des professionnels de l’hôtellerie.',
+        hero_cta_share: 'Partager anonymement', hero_cta_rankings: 'Voir les classements'
       }
     };
 
     const LANG_NAMES = {
-      en: 'English', tr: 'Türkçe', de: 'Deutsch', fr: 'Français', es: 'Español',
-      it: 'Italiano', pt: 'Português', ar: 'العربية', hi: 'हिन्दी', zh: '中文'
+      en: 'English',
+      tr: 'Türkçe',
+      de: 'Deutsch',
+      it: 'Italiano',
+      es: 'Español',
+      fr: 'Français'
     };
 
     const FLAGS = {
       en: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="4.5"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.5"/></svg>',
       tr: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#E30A17"/><circle cx="10" cy="8" r="4.2" fill="#fff"/><circle cx="11.3" cy="8" r="3.3" fill="#E30A17"/><polygon points="15.3,8 16.9,7.4 16.4,8.9 17.5,9.9 15.9,9.9 15.3,11.3 14.8,9.9 13.3,9.9 14.4,8.9 13.9,7.4" fill="#fff" transform="translate(0,-1.2)"/></svg>',
       de: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></svg>',
-      fr: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg>',
-      es: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/></svg>',
       it: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>',
-      pt: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="9.5" height="16" fill="#006600"/><rect x="9.5" width="14.5" height="16" fill="#FF0000"/><circle cx="9.5" cy="8" r="3" fill="#FFCC00"/></svg>',
-      ar: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#006C35"/><rect x="5" y="5.2" width="14" height="2" rx="1" fill="#fff"/><rect x="6" y="10" width="12" height="1.4" rx=".7" fill="#fff"/></svg>',
-      hi: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#FF9933"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#138808"/><circle cx="12" cy="8" r="2" fill="none" stroke="#000080" stroke-width="1"/></svg>',
-      zh: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#DE2910"/><polygon points="5.5,2.5 6.4,5.1 9.1,5.1 6.9,6.7 7.7,9.3 5.5,7.7 3.3,9.3 4.1,6.7 1.9,5.1 4.6,5.1" fill="#FFDE00"/></svg>'
+      es: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/></svg>',
+      fr: '<svg class="flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg>'
     };
 
     let currentSiteLang = 'en';
@@ -986,7 +1026,6 @@
       $('lang').value = lang;
       $('form-lang-flag').innerHTML = FLAGS[lang];
       $('form-lang-label').textContent = LANG_NAMES[lang];
-      $('text').dir = lang === 'ar' ? 'rtl' : 'ltr';
       renderLangOptions($('form-lang-menu'), lang, setFormLang);
     }
 
@@ -1048,16 +1087,8 @@
         }
       });
 
-      const bar = $('lang-bar');
-      if (lang === 'en') {
-        bar.hidden = true;
-      } else if (lang === 'tr') {
-        bar.hidden = false;
-        bar.textContent = 'Türkçe arayüz önizlemesi aktif · Hikâyenizi Türkçe yazabilirsiniz; tam çok dilli çeviri yakında eklenecektir.';
-      } else {
-        bar.hidden = false;
-        bar.textContent = `${LANG_NAMES[lang]} selected · You can submit your story in ${LANG_NAMES[lang]}. Full interface & AI translation is coming soon.`;
-      }
+      $('lang-bar').hidden = true;
+      renderStories();
 
       try { localStorage.setItem('hiretales_lang', lang); } catch {}
     }
