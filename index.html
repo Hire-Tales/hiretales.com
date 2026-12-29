@@ -396,44 +396,44 @@
 
       <div class="grid">
         <div class="stat">
-          <strong>Independent</strong>
-          <p class="muted">Employers and advertisers can never influence rankings, awards, or moderation.</p>
+          <strong data-i18n="stat1_t">Independent</strong>
+          <p class="muted" data-i18n="stat1_d">Employers and advertisers can never influence rankings, awards, or moderation.</p>
         </div>
         <div class="stat">
-          <strong>Anonymous</strong>
-          <p class="muted">No public profile required. Private email verification helps prevent spam and abuse.</p>
+          <strong data-i18n="stat2_t">Anonymous</strong>
+          <p class="muted" data-i18n="stat2_d">No public profile required. Private email verification helps prevent spam and abuse.</p>
         </div>
         <div class="stat">
-          <strong>Multilingual</strong>
-          <p class="muted">Write in your own language; AI-assisted translation is planned for the live platform.</p>
+          <strong data-i18n="stat3_t">Multilingual</strong>
+          <p class="muted" data-i18n="stat3_d">Write in your own language; AI translation makes approved stories readable in 6 languages.</p>
         </div>
       </div>
 
       <div class="panel">
         <div class="row row-between" style="margin-bottom:14px">
-          <h2 style="margin:0">Explore Stories</h2>
+          <h2 style="margin:0" data-i18n="explore_h2">Explore Stories</h2>
           <span id="story-count" class="small muted"></span>
         </div>
         <div class="filter">
-          <input id="search" placeholder="Search hotel, role, country, or keyword" aria-label="Search stories">
+          <input id="search" data-i18n-placeholder="search_ph" placeholder="Search hotel, role, country, or keyword" aria-label="Search stories">
           <select id="kind" aria-label="Filter by experience type">
-            <option value="">All experiences</option>
-            <option>Interview</option>
-            <option>Current employee</option>
-            <option>Former employee</option>
+            <option value="" data-i18n="flt_all_exp">All experiences</option>
+            <option value="Interview" data-i18n="exp_interview">Interview</option>
+            <option value="Current employee" data-i18n="exp_current">Current employee</option>
+            <option value="Former employee" data-i18n="exp_former">Former employee</option>
           </select>
           <select id="sectorFilter" aria-label="Filter by workplace type">
-            <option value="">All workplaces</option>
-            <option>Hotel</option>
-            <option>Resort</option>
-            <option>Hotel management company</option>
-            <option>Restaurant or food service</option>
-            <option>Other hospitality business</option>
+            <option value="" data-i18n="flt_all_work">All workplaces</option>
+            <option value="Hotel" data-i18n="sec_hotel">Hotel</option>
+            <option value="Resort" data-i18n="sec_resort">Resort</option>
+            <option value="Hotel management company" data-i18n="sec_mgmt">Hotel management company</option>
+            <option value="Restaurant or food service" data-i18n="sec_rest">Restaurant or food service</option>
+            <option value="Other hospitality business" data-i18n="sec_other">Other hospitality business</option>
           </select>
           <select id="sort" aria-label="Sort stories">
-            <option value="newest">Sort: Newest</option>
-            <option value="highest">Sort: Highest rated</option>
-            <option value="lowest">Sort: Lowest rated</option>
+            <option value="newest" data-i18n="sort_newest">Sort: Newest</option>
+            <option value="highest" data-i18n="sort_highest">Sort: Highest rated</option>
+            <option value="lowest" data-i18n="sort_lowest">Sort: Lowest rated</option>
           </select>
         </div>
         <div id="stories"></div>
@@ -443,28 +443,28 @@
     <!-- RANKINGS -->
     <section id="rankings" hidden>
       <div class="panel">
-        <h1>Candidate &amp; Employee Rankings</h1>
-        <p class="muted">Rankings will unlock only once enough independently moderated stories have been collected for each property or employer. Never influenced by advertising or paid awards.</p>
+        <h1 data-i18n="rank_h1">Candidate &amp; Employee Rankings</h1>
+        <p class="muted" data-i18n="rank_lead">Rankings will unlock only once enough independently moderated stories have been collected for each property or employer. Never influenced by advertising or paid awards.</p>
         <div class="grid" style="margin:20px 0">
           <div class="stat">
-            <h2>Candidate Favorites</h2>
-            <p class="muted">Top-rated interview and recruitment experiences. Awaiting qualifying reviews.</p>
+            <h2 data-i18n="rank_c1_t">Candidate Favorites</h2>
+            <p class="muted" data-i18n="rank_c1_d">Top-rated interview and recruitment experiences. Awaiting qualifying reviews.</p>
           </div>
           <div class="stat">
-            <h2>Employee Favorites</h2>
-            <p class="muted">Top-rated day-to-day workplace cultures. Awaiting qualifying reviews.</p>
+            <h2 data-i18n="rank_c2_t">Employee Favorites</h2>
+            <p class="muted" data-i18n="rank_c2_d">Top-rated day-to-day workplace cultures. Awaiting qualifying reviews.</p>
           </div>
           <div class="stat">
-            <h2>Lowest-Rated Experiences</h2>
-            <p class="muted">Properties with recurring, moderated concerns—published only when sample thresholds and fairness checks are met.</p>
+            <h2 data-i18n="rank_c3_t">Lowest-Rated Experiences</h2>
+            <p class="muted" data-i18n="rank_c3_d">Properties with recurring, moderated concerns—published only when sample thresholds and fairness checks are met.</p>
           </div>
         </div>
-        <div class="notice">
-          <strong>Proposed Methodology:</strong> Minimum 20 approved reviews per employer or property, published sample sizes, time-relevance weighting, and statistical adjustment (e.g., Bayesian smoothing) for smaller samples. No live rankings are shown in this prototype.
+        <div class="notice" data-i18n-html="rank_method">
+          <strong>Proposed Methodology:</strong> Minimum 20 approved reviews per employer or property, published sample sizes, time-relevance weighting, and statistical adjustment (e.g., Bayesian smoothing) for smaller samples. No live rankings are shown yet.
         </div>
         <div class="row row-left">
-          <button type="button" data-go="share">Contribute a story</button>
-          <button type="button" class="alt" data-go="promise">Read our moderation &amp; fairness rules</button>
+          <button type="button" data-go="share" data-i18n="rank_btn1">Contribute a story</button>
+          <button type="button" class="alt" data-go="promise" data-i18n="rank_btn2">Read our moderation &amp; fairness rules</button>
         </div>
       </div>
     </section>
@@ -472,29 +472,29 @@
     <!-- OUR MISSION -->
     <section id="mission" hidden>
       <div class="panel">
-        <h1>Our Mission</h1>
-        <p style="font-size:20px;color:var(--navy);font-weight:700">Real Stories. Better Workplaces.</p>
-        <p>HireTales exists to give hospitality candidates and professionals a safe, independent space to share what recruitment and working life are genuinely like. Not every experience fits inside an exit interview or an annual employee survey—every firsthand voice deserves to be heard.</p>
+        <h1 data-i18n="mis_h1">Our Mission</h1>
+        <p style="font-size:20px;color:var(--navy);font-weight:700" data-i18n="mis_tag">Real Stories. Better Workplaces.</p>
+        <p data-i18n="mis_p1">HireTales exists to give hospitality candidates and professionals a safe, independent space to share what recruitment and working life are genuinely like. Not every experience fits inside an exit interview or an annual employee survey—every firsthand voice deserves to be heard.</p>
 
-        <h2>Why We Exist</h2>
-        <p>Hospitality runs on people, yet job seekers often have little visibility into shift fairness, management culture, training quality, or interview respect before accepting an offer. We believe honest transparency helps candidates make informed decisions and helps employers build healthier workplaces.</p>
+        <h2 data-i18n="mis_why_h2">Why We Exist</h2>
+        <p data-i18n="mis_why_p">Hospitality runs on people, yet job seekers often have little visibility into shift fairness, management culture, training quality, or interview respect before accepting an offer. We believe honest transparency helps candidates make informed decisions and helps employers build healthier workplaces.</p>
 
-        <h2>Core Values</h2>
+        <h2 data-i18n="mis_val_h2">Core Values</h2>
         <ul>
-          <li><strong>Honesty &amp; Balance:</strong> We welcome praise, constructive criticism, and practical detail equally.</li>
-          <li><strong>Accessibility:</strong> Contributors should be able to share in the language they are most comfortable writing in.</li>
-          <li><strong>Constructive Impact:</strong> Our goal is not outrage—it is surfacing recurring patterns that improve talent acquisition and employee experience across hospitality.</li>
+          <li data-i18n-html="mis_v1"><strong>Honesty &amp; Balance:</strong> We welcome praise, constructive criticism, and practical detail equally.</li>
+          <li data-i18n-html="mis_v2"><strong>Accessibility:</strong> Contributors should be able to share in the language they are most comfortable writing in.</li>
+          <li data-i18n-html="mis_v3"><strong>Constructive Impact:</strong> Our goal is not outrage—it is surfacing recurring patterns that improve talent acquisition and employee experience across hospitality.</li>
         </ul>
 
-        <h2>Long-Term Vision</h2>
-        <p>Starting with hotels and resorts, HireTales aims to become the most trusted global record of hospitality workplace experiences—and, with separate contributor consent and strict anonymization, a source of responsible HR research insights that elevate industry standards.</p>
+        <h2 data-i18n="mis_vis_h2">Long-Term Vision</h2>
+        <p data-i18n="mis_vis_p">Starting with hotels and resorts, HireTales aims to become the most trusted global record of hospitality workplace experiences—and, with separate contributor consent and strict anonymization, a source of responsible HR research insights that elevate industry standards.</p>
 
-        <h2>Contact Us</h2>
-        <p>Questions, feedback, or partnership inquiries? Reach us directly at <a href="mailto:contact@hiretales.com" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a>.</p>
+        <h2 data-i18n="mis_con_h2">Contact Us</h2>
+        <p data-i18n-html="mis_con_p">Questions, feedback, or partnership inquiries? Reach us directly at <a href="mailto:contact@hiretales.com" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a>.</p>
 
         <div class="row row-left" style="margin-top:20px">
-          <button type="button" data-go="share">Share your story</button>
-          <button type="button" class="alt" data-go="promise">Read our independence &amp; privacy promise</button>
+          <button type="button" data-go="share" data-i18n="btn_share_story">Share your story</button>
+          <button type="button" class="alt" data-go="promise" data-i18n="mis_btn2">Read our independence &amp; privacy promise</button>
         </div>
       </div>
     </section>
@@ -502,33 +502,33 @@
     <!-- OUR PROMISE -->
     <section id="promise" hidden>
       <div class="panel">
-        <h1>Our Promise: Independence, Moderation &amp; Privacy</h1>
-        <p class="muted">How HireTales protects contributors, stays independent from employers, and keeps moderation fair.</p>
+        <h1 data-i18n="pro_h1">Our Promise: Independence, Moderation &amp; Privacy</h1>
+        <p class="muted" data-i18n="pro_lead">How HireTales protects contributors, stays independent from employers, and keeps moderation fair.</p>
 
-        <h2>1. Strict Independence</h2>
+        <h2 data-i18n="pro_s1_h2">1. Strict Independence</h2>
         <ul>
-          <li>Employers cannot pay to improve rankings, earn awards, or remove legitimate criticism.</li>
-          <li>Advertising or sponsorships have zero influence over moderation decisions or scores.</li>
+          <li data-i18n="pro_s1_1">Employers cannot pay to improve rankings, earn awards, or remove legitimate criticism.</li>
+          <li data-i18n="pro_s1_2">Advertising or sponsorships have zero influence over moderation decisions or scores.</li>
         </ul>
 
-        <h2>2. Fair Moderation &amp; Employer Right-of-Reply</h2>
+        <h2 data-i18n="pro_s2_h2">2. Fair Moderation &amp; Employer Right-of-Reply</h2>
         <ul>
-          <li>Positive and critical submissions go through the same moderation rules—we screen for spam, abuse, personal identifiers, and coordinated manipulation.</li>
-          <li>Anonymous accounts reflect individual firsthand perspectives and cannot be guaranteed as independently verified facts.</li>
-          <li>Employers may report privacy violations or factual errors and—in the live platform—will be able to post a clearly labeled official response alongside stories, rather than suppressing criticism.</li>
+          <li data-i18n="pro_s2_1">Positive and critical submissions go through the same moderation rules—we screen for spam, abuse, personal identifiers, and coordinated manipulation.</li>
+          <li data-i18n="pro_s2_2">Anonymous accounts reflect individual firsthand perspectives and cannot be guaranteed as independently verified facts.</li>
+          <li data-i18n="pro_s2_3">Employers may report privacy violations or factual errors and—in the live platform—will be able to post a clearly labeled official response alongside stories, rather than suppressing criticism.</li>
         </ul>
 
-        <h2>3. Privacy &amp; Responsible Data Use</h2>
+        <h2 data-i18n="pro_s3_h2">3. Privacy &amp; Responsible Data Use</h2>
         <ul>
-          <li><strong>Private verification:</strong> Email addresses are used only for verification and abuse prevention; they are never published and are excluded from external datasets.</li>
-          <li><strong>Separate consent:</strong> Permission to include suitably anonymized stories in external HR research or AI datasets is strictly optional and separate from publishing a story.</li>
-          <li><strong>Right to delete your story:</strong> Changed your mind after submitting? You can request permanent deletion of your story at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same verification email address you used to submit it.</li>
-          <li><strong>Privacy &amp; compliance:</strong> We are committed to GDPR/KVKK-aligned data handling, private verification storage, and transparent moderation guidelines.</li>
+          <li data-i18n-html="pro_s3_1"><strong>Private verification:</strong> Email addresses are used only for verification and abuse prevention; they are never published and are excluded from external datasets.</li>
+          <li data-i18n-html="pro_s3_2"><strong>Separate consent:</strong> Permission to include suitably anonymized stories in external HR research or AI datasets is strictly optional and separate from publishing a story.</li>
+          <li data-i18n-html="pro_s3_3"><strong>Right to delete your story:</strong> Changed your mind after submitting? You can request permanent deletion of your story at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same verification email address you used to submit it.</li>
+          <li data-i18n-html="pro_s3_4"><strong>Privacy &amp; compliance:</strong> We are committed to GDPR/KVKK-aligned data handling, private verification storage, and transparent moderation guidelines.</li>
         </ul>
 
         <div class="row row-left" style="margin-top:20px">
-          <button type="button" data-go="share">Share your story</button>
-          <button type="button" class="alt" data-go="rankings">See ranking methodology</button>
+          <button type="button" data-go="share" data-i18n="btn_share_story">Share your story</button>
+          <button type="button" class="alt" data-go="rankings" data-i18n="pro_btn2">See ranking methodology</button>
         </div>
       </div>
     </section>
@@ -536,19 +536,19 @@
     <!-- SHARE A STORY -->
     <section id="share" hidden>
       <div class="panel">
-        <h1>Share Your Story</h1>
-        <p class="muted">Describe your firsthand experience interviewing with or working at a hotel, resort, or hospitality employer. No account or public name is required.</p>
+        <h1 data-i18n="shr_h1">Share Your Story</h1>
+        <p class="muted" data-i18n="shr_lead">Describe your firsthand experience interviewing with or working at a hotel, resort, or hospitality employer. No account or public name is required.</p>
 
         <form id="form">
           <div class="field">
-            <label for="email">Email for verification *</label>
+            <label for="email" data-i18n="lbl_email">Email for verification *</label>
             <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-            <p class="small muted" style="margin-top:6px">Never shown publicly or included in external datasets. Used solely for verification, moderation, abuse prevention, and confirming any future deletion request (email <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a> from this same address if you ever want your story removed).</p>
+            <p class="small muted" style="margin-top:6px" data-i18n-html="hint_email">Never shown publicly or included in external datasets. Used solely for verification, moderation, abuse prevention, and confirming any future deletion request (email <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a> from this same address if you ever want your story removed).</p>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label for="form-lang-btn">Submission language</label>
+              <label for="form-lang-btn" data-i18n="lbl_lang">Submission language</label>
               <input type="hidden" id="lang" value="en">
               <div class="lang-menu-wrap">
                 <button type="button" id="form-lang-btn" class="lang-btn lang-btn-full" aria-haspopup="listbox" aria-expanded="false">
@@ -562,35 +562,35 @@
               </div>
             </div>
             <div class="field">
-              <label for="type">Experience type *</label>
+              <label for="type" data-i18n="lbl_type">Experience type *</label>
               <select id="type" required>
-                <option>Interview</option>
-                <option>Current employee</option>
-                <option>Former employee</option>
+                <option value="Interview" data-i18n="exp_interview">Interview</option>
+                <option value="Current employee" data-i18n="exp_current">Current employee</option>
+                <option value="Former employee" data-i18n="exp_former">Former employee</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="sector">Hospitality workplace type *</label>
+              <label for="sector" data-i18n="lbl_sector">Hospitality workplace type *</label>
               <select id="sector" required>
-                <option value="">Choose workplace type</option>
-                <option>Hotel</option>
-                <option>Resort</option>
-                <option>Hotel management company</option>
-                <option>Restaurant or food service</option>
-                <option>Other hospitality business</option>
+                <option value="" data-i18n="opt_choose_sector">Choose workplace type</option>
+                <option value="Hotel" data-i18n="sec_hotel">Hotel</option>
+                <option value="Resort" data-i18n="sec_resort">Resort</option>
+                <option value="Hotel management company" data-i18n="sec_mgmt">Hotel management company</option>
+                <option value="Restaurant or food service" data-i18n="sec_rest">Restaurant or food service</option>
+                <option value="Other hospitality business" data-i18n="sec_other">Other hospitality business</option>
               </select>
             </div>
             <div class="field">
-              <label for="company">Hotel, property, or employer *</label>
-              <input id="company" list="property-list" required maxlength="120" placeholder="Full property name, e.g., Hilton Istanbul Bosphorus">
+              <label for="company" data-i18n="lbl_company">Hotel, property, or employer *</label>
+              <input id="company" list="property-list" required maxlength="120" data-i18n-placeholder="ph_company" placeholder="Full property name, e.g., Hilton Istanbul Bosphorus">
               <datalist id="property-list"></datalist>
-              <p id="company-hint" class="small muted" style="margin-top:5px">Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).</p>
+              <p id="company-hint" class="small muted" style="margin-top:5px" data-i18n-html="hint_company">Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).</p>
             </div>
 
             <div class="field">
-              <label for="country">Country *</label>
-              <input id="country" list="country-list" required maxlength="80" placeholder="Select or type a country">
+              <label for="country" data-i18n="lbl_country">Country *</label>
+              <input id="country" list="country-list" required maxlength="80" data-i18n-placeholder="ph_country" placeholder="Select or type a country">
               <datalist id="country-list">
                 <option value="Australia"></option>
                 <option value="Austria"></option>
@@ -621,64 +621,64 @@
               </datalist>
             </div>
             <div class="field">
-              <label for="position">Position / Role *</label>
-              <input id="position" required maxlength="100" placeholder="e.g., Front Office Agent">
+              <label for="position" data-i18n="lbl_position">Position / Role *</label>
+              <input id="position" required maxlength="100" data-i18n-placeholder="ph_position" placeholder="e.g., Front Office Agent">
             </div>
 
             <div class="field">
-              <label for="timeframe">When did this happen? *</label>
+              <label for="timeframe" data-i18n="lbl_time">When did this happen? *</label>
               <select id="timeframe" required>
-                <option value="">Choose year</option>
-                <option>2026</option>
-                <option>2025</option>
-                <option>2024</option>
-                <option>2023</option>
-                <option>2022 or earlier</option>
+                <option value="" data-i18n="opt_choose_year">Choose year</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022 or earlier" data-i18n="opt_2022_earlier">2022 or earlier</option>
               </select>
             </div>
             <div class="field">
-              <label for="rating">Overall experience *</label>
+              <label for="rating" data-i18n="lbl_rating">Overall experience *</label>
               <select id="rating" required>
-                <option value="">Choose rating</option>
-                <option value="5">5 / 5 — Excellent</option>
-                <option value="4">4 / 5 — Good</option>
-                <option value="3">3 / 5 — Mixed</option>
-                <option value="2">2 / 5 — Poor</option>
-                <option value="1">1 / 5 — Very poor</option>
+                <option value="" data-i18n="opt_choose_rating">Choose rating</option>
+                <option value="5" data-i18n="rat_5">5 / 5 — Excellent</option>
+                <option value="4" data-i18n="rat_4">4 / 5 — Good</option>
+                <option value="3" data-i18n="rat_3">3 / 5 — Mixed</option>
+                <option value="2" data-i18n="rat_2">2 / 5 — Poor</option>
+                <option value="1" data-i18n="rat_1">1 / 5 — Very poor</option>
               </select>
             </div>
           </div>
 
           <div class="field" style="margin-top:14px">
-            <label for="recommend">Would you recommend this employer or interview process?</label>
+            <label for="recommend" data-i18n="lbl_recommend">Would you recommend this employer or interview process?</label>
             <select id="recommend">
-              <option>Not sure</option>
-              <option>Yes</option>
-              <option>No</option>
+              <option value="Not sure" data-i18n="rec_unsure">Not sure</option>
+              <option value="Yes" data-i18n="rec_yes">Yes</option>
+              <option value="No" data-i18n="rec_no">No</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="text">Tell your story *</label>
-            <textarea id="text" rows="7" minlength="30" maxlength="5000" required placeholder="What happened? What worked well, and what could be improved?"></textarea>
+            <label for="text" data-i18n="lbl_story">Tell your story *</label>
+            <textarea id="text" rows="7" minlength="30" maxlength="5000" required data-i18n-placeholder="ph_story" placeholder="What happened? What worked well, and what could be improved?"></textarea>
             <div class="char-row small muted">
-              <span id="translation-note">English is the public default; automatic translation will run on the live platform.</span>
+              <span id="translation-note" data-i18n="note_trans">Approved stories are automatically translated into all 6 platform languages.</span>
               <span id="char-count">0 / 5,000 (min 30)</span>
             </div>
           </div>
 
-          <div class="notice">
+          <div class="notice" data-i18n="notice_pii">
             Please avoid personal names, email addresses, phone numbers, abusive language, or details that could identify private individuals. Share only your truthful, firsthand experience.
           </div>
 
           <label class="check-label">
             <input id="research" type="checkbox">
-            <span>I separately permit my suitably anonymized story to be considered for external HR research and AI datasets.</span>
+            <span data-i18n="lbl_research">I separately permit my suitably anonymized story to be considered for external HR research and AI datasets.</span>
           </label>
-          <p class="small muted">Optional and not required to submit. Public posting and external dataset consent are separate choices.</p>
+          <p class="small muted" data-i18n="hint_research">Optional and not required to submit. Public posting and external dataset consent are separate choices.</p>
 
-          <button type="submit" id="submit-btn" style="margin-top:8px">Submit for review</button>
-          <p class="small muted" style="margin-top:10px">By submitting, you agree to our <a href="#legal" data-go="legal" style="color:var(--mint-dark);font-weight:600;text-decoration:underline">Privacy Notice &amp; Terms of Use</a>.</p>
+          <button type="submit" id="submit-btn" style="margin-top:8px" data-i18n="btn_submit">Submit for review</button>
+          <p class="small muted" style="margin-top:10px" data-i18n-html="hint_terms">By submitting, you agree to our <a href="#legal" data-go="legal" style="color:var(--mint-dark);font-weight:600;text-decoration:underline">Privacy Notice &amp; Terms of Use</a>.</p>
           <div id="status" aria-live="polite"></div>
         </form>
       </div>
@@ -687,38 +687,38 @@
     <!-- PRIVACY & TERMS -->
     <section id="legal" hidden>
       <div class="panel">
-        <h1>Privacy Notice &amp; Terms of Use</h1>
-        <p class="small muted">Last updated: December 29, 2026 · Contact: <a href="mailto:contact@hiretales.com" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a></p>
+        <h1 data-i18n="leg_h1">Privacy Notice &amp; Terms of Use</h1>
+        <p class="small muted" data-i18n-html="leg_upd">Last updated: December 29, 2026 · Contact: <a href="mailto:contact@hiretales.com" style="color:var(--mint-dark);font-weight:600">contact@hiretales.com</a></p>
 
-        <h2>Privacy Notice (GDPR &amp; KVKK Aligned)</h2>
+        <h2 data-i18n="leg_p_h2">Privacy Notice (GDPR &amp; KVKK Aligned)</h2>
         <ul>
-          <li><strong>What we collect:</strong> When you submit a story, we collect the public workplace details you enter (workplace type, employer/property name, country, role, timeframe, rating, recommendation, language, and story text) plus your private verification email address and your optional research/AI dataset preference.</li>
-          <li><strong>How we use your email:</strong> Your verification email is used strictly for moderation, abuse prevention, and confirming any future deletion or consent-withdrawal request. It is <strong>never</strong> published publicly, sold, or included in external datasets.</li>
-          <li><strong>Storage &amp; security:</strong> Submissions are stored in a secured database with strict access controls so only authorized HireTales moderators can review pending stories or access verification emails.</li>
-          <li><strong>Optional research/AI dataset consent:</strong> Public posting and optional inclusion of suitably anonymized stories in external HR research or AI datasets are separate choices. Opting in is never required to submit a story.</li>
-          <li><strong>Your rights (access, deletion &amp; withdrawal):</strong> You may request permanent deletion of your story or withdraw optional dataset consent at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same email address used to submit it.</li>
+          <li data-i18n-html="leg_p1"><strong>What we collect:</strong> When you submit a story, we collect the public workplace details you enter (workplace type, employer/property name, country, role, timeframe, rating, recommendation, language, and story text) plus your private verification email address and your optional research/AI dataset preference.</li>
+          <li data-i18n-html="leg_p2"><strong>How we use your email:</strong> Your verification email is used strictly for moderation, abuse prevention, and confirming any future deletion or consent-withdrawal request. It is <strong>never</strong> published publicly, sold, or included in external datasets.</li>
+          <li data-i18n-html="leg_p3"><strong>Storage &amp; security:</strong> Submissions are stored in a secured database with strict access controls so only authorized HireTales moderators can review pending stories or access verification emails.</li>
+          <li data-i18n-html="leg_p4"><strong>Optional research/AI dataset consent:</strong> Public posting and optional inclusion of suitably anonymized stories in external HR research or AI datasets are separate choices. Opting in is never required to submit a story.</li>
+          <li data-i18n-html="leg_p5"><strong>Your rights (access, deletion &amp; withdrawal):</strong> You may request permanent deletion of your story or withdraw optional dataset consent at any time by emailing <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> from the same email address used to submit it.</li>
         </ul>
 
-        <h2>Terms of Use &amp; Community Guidelines</h2>
+        <h2 data-i18n="leg_t_h2">Terms of Use &amp; Community Guidelines</h2>
         <ul>
-          <li><strong>Firsthand, truthful accounts only:</strong> Stories must reflect your own genuine interview or employment experience.</li>
-          <li><strong>No personal identifiers or abuse:</strong> Do not include private individuals' full names, email addresses, phone numbers, hate speech, harassment, threats, or confidential business/trade secrets.</li>
-          <li><strong>Moderation &amp; independence:</strong> All stories are reviewed before publication. HireTales may reject or remove content that violates these guidelines. Employers and advertisers can never pay to influence rankings or remove legitimate criticism.</li>
-          <li><strong>Reporting concerns:</strong> Employers or individuals who believe a published story contains private personal data or factual inaccuracies may contact <a href="mailto:contact@hiretales.com?subject=Content%20Review%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> for review.</li>
-          <li><strong>Disclaimer:</strong> Published stories represent the personal opinions and firsthand perspectives of anonymous contributors and are not independently verified statements of fact by HireTales.</li>
+          <li data-i18n-html="leg_t1"><strong>Firsthand, truthful accounts only:</strong> Stories must reflect your own genuine interview or employment experience.</li>
+          <li data-i18n-html="leg_t2"><strong>No personal identifiers or abuse:</strong> Do not include private individuals' full names, email addresses, phone numbers, hate speech, harassment, threats, or confidential business/trade secrets.</li>
+          <li data-i18n-html="leg_t3"><strong>Moderation &amp; independence:</strong> All stories are reviewed before publication. HireTales may reject or remove content that violates these guidelines. Employers and advertisers can never pay to influence rankings or remove legitimate criticism.</li>
+          <li data-i18n-html="leg_t4"><strong>Reporting concerns:</strong> Employers or individuals who believe a published story contains private personal data or factual inaccuracies may contact <a href="mailto:contact@hiretales.com?subject=Content%20Review%20Request" style="color:var(--mint-dark);font-weight:650;text-decoration:underline">contact@hiretales.com</a> for review.</li>
+          <li data-i18n-html="leg_t5"><strong>Disclaimer:</strong> Published stories represent the personal opinions and firsthand perspectives of anonymous contributors and are not independently verified statements of fact by HireTales.</li>
         </ul>
 
         <div class="row row-left" style="margin-top:20px">
-          <button type="button" data-go="home">Back to Home</button>
-          <button type="button" class="alt" data-go="share">Share a Story</button>
+          <button type="button" data-go="home" data-i18n="leg_btn1">Back to Home</button>
+          <button type="button" class="alt" data-go="share" data-i18n="nav_share">Share a Story</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories ·
-    <a href="#legal" data-go="legal" style="color:var(--navy);font-weight:600;text-decoration:underline">Privacy &amp; Terms</a> ·
+    <span data-i18n="ftr_text">HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories</span> ·
+    <a href="#legal" data-go="legal" style="color:var(--navy);font-weight:600;text-decoration:underline" data-i18n="ftr_legal">Privacy &amp; Terms</a> ·
     <a href="mailto:contact@hiretales.com" style="color:var(--navy);font-weight:600;text-decoration:underline">contact@hiretales.com</a>
   </footer>
 
@@ -943,49 +943,775 @@
 
     // Site-wide 6-language switcher (EN, TR, DE, IT, ES, FR) synced with form language
     const I18N = {
-      en: {
-        nav_home: 'Home', nav_rankings: 'Rankings', nav_mission: 'Our Mission', nav_promise: 'Our Promise', nav_share: 'Share a Story',
-        hero_pill: 'Early Launch · Independently moderated · Stories publish after review',
-        hero_h1: 'Real Stories.<br>Better Workplaces.',
-        hero_lead: 'Independently moderated interview and workplace experiences from hotel, resort, and hospitality professionals.',
-        hero_cta_share: 'Share anonymously', hero_cta_rankings: 'Explore rankings'
-      },
-      tr: {
-        nav_home: 'Ana Sayfa', nav_rankings: 'Sıralamalar', nav_mission: 'Misyonumuz', nav_promise: 'Sözümüz', nav_share: 'Hikâye Paylaş',
-        hero_pill: 'Erken Yayın · Bağımsız moderasyon · Hikâyeler onay sonrası yayınlanır',
-        hero_h1: 'Gerçek Hikâyeler.<br>Daha İyi İş Yerleri.',
-        hero_lead: 'Otel, tatil köyü ve konaklama sektörü profesyonellerinden bağımsız olarak denetlenen mülakat ve iş yeri deneyimleri.',
-        hero_cta_share: 'Anonim paylaş', hero_cta_rankings: 'Sıralamaları incele'
-      },
-      de: {
-        nav_home: 'Startseite', nav_rankings: 'Rankings', nav_mission: 'Unsere Mission', nav_promise: 'Unser Versprechen', nav_share: 'Geschichte teilen',
-        hero_pill: 'Früher Start · Unabhängig moderiert · Veröffentlichung nach Prüfung',
-        hero_h1: 'Echte Geschichten.<br>Bessere Arbeitsplätze.',
-        hero_lead: 'Unabhängig moderierte Bewerbungs- und Arbeitserfahrungen aus Hotels, Resorts und der Hotellerie.',
-        hero_cta_share: 'Anonym teilen', hero_cta_rankings: 'Rankings entdecken'
-      },
-      it: {
-        nav_home: 'Home', nav_rankings: 'Classifiche', nav_mission: 'La nostra missione', nav_promise: 'La nostra promessa', nav_share: 'Condividi una storia',
-        hero_pill: 'Lancio iniziale · Moderazione indipendente · Pubblicazione dopo verifica',
-        hero_h1: 'Storie Vere.<br>Ambienti di Lavoro Migliori.',
-        hero_lead: 'Esperienze di colloqui e lavoro moderate in modo indipendente da professionisti di hotel, resort e ospitalità.',
-        hero_cta_share: 'Condividi in anonimo', hero_cta_rankings: 'Esplora classifiche'
-      },
-      es: {
-        nav_home: 'Inicio', nav_rankings: 'Rankings', nav_mission: 'Nuestra Misión', nav_promise: 'Nuestra Promesa', nav_share: 'Compartir historia',
-        hero_pill: 'Lanzamiento inicial · Moderación independiente · Publicación tras revisión',
-        hero_h1: 'Historias Reales.<br>Mejores Lugares de Trabajo.',
-        hero_lead: 'Experiencias de entrevistas y trabajo moderadas de forma independiente por profesionales de hoteles y resorts.',
-        hero_cta_share: 'Compartir de forma anónima', hero_cta_rankings: 'Explorar rankings'
-      },
-      fr: {
-        nav_home: 'Accueil', nav_rankings: 'Classements', nav_mission: 'Notre Mission', nav_promise: 'Notre Promesse', nav_share: 'Partager une histoire',
-        hero_pill: 'Lancement initial · Modération indépendante · Publication après examen',
-        hero_h1: 'Vraies Histoires.<br>Meilleurs Lieux de Travail.',
-        hero_lead: 'Expériences d’entretien et de travail modérées en toute indépendance par des professionnels de l’hôtellerie.',
-        hero_cta_share: 'Partager anonymement', hero_cta_rankings: 'Voir les classements'
-      }
-    };
+  "en": {
+    "nav_home": "Home",
+    "nav_rankings": "Rankings",
+    "nav_mission": "Our Mission",
+    "nav_promise": "Our Promise",
+    "nav_share": "Share a Story",
+    "hero_pill": "Early Launch · Independently moderated · Stories publish after review",
+    "hero_h1": "Real Stories.<br>Better Workplaces.",
+    "hero_lead": "Independently moderated interview and workplace experiences from hotel, resort, and hospitality professionals.",
+    "hero_cta_share": "Share anonymously",
+    "hero_cta_rankings": "Explore rankings",
+    "stat1_t": "Independent",
+    "stat1_d": "Employers and advertisers can never influence rankings, awards, or moderation.",
+    "stat2_t": "Anonymous",
+    "stat2_d": "No public profile required. Private email verification helps prevent spam and abuse.",
+    "stat3_t": "Multilingual",
+    "stat3_d": "Write in your own language; AI translation makes approved stories readable in 6 languages.",
+    "explore_h2": "Explore Stories",
+    "search_ph": "Search hotel, role, country, or keyword",
+    "flt_all_exp": "All experiences",
+    "exp_interview": "Interview",
+    "exp_current": "Current employee",
+    "exp_former": "Former employee",
+    "flt_all_work": "All workplaces",
+    "sec_hotel": "Hotel",
+    "sec_resort": "Resort",
+    "sec_mgmt": "Hotel management company",
+    "sec_rest": "Restaurant or food service",
+    "sec_other": "Other hospitality business",
+    "sort_newest": "Sort: Newest",
+    "sort_highest": "Sort: Highest rated",
+    "sort_lowest": "Sort: Lowest rated",
+    "rank_h1": "Candidate & Employee Rankings",
+    "rank_lead": "Rankings will unlock only once enough independently moderated stories have been collected for each property or employer. Never influenced by advertising or paid awards.",
+    "rank_c1_t": "Candidate Favorites",
+    "rank_c1_d": "Top-rated interview and recruitment experiences. Awaiting qualifying reviews.",
+    "rank_c2_t": "Employee Favorites",
+    "rank_c2_d": "Top-rated day-to-day workplace cultures. Awaiting qualifying reviews.",
+    "rank_c3_t": "Lowest-Rated Experiences",
+    "rank_c3_d": "Properties with recurring, moderated concerns—published only when sample thresholds and fairness checks are met.",
+    "rank_method": "<strong>Proposed Methodology:</strong> Minimum 20 approved reviews per employer or property, published sample sizes, time-relevance weighting, and statistical adjustment (e.g., Bayesian smoothing) for smaller samples. No live rankings are shown yet.",
+    "rank_btn1": "Contribute a story",
+    "rank_btn2": "Read our moderation & fairness rules",
+    "mis_h1": "Our Mission",
+    "mis_tag": "Real Stories. Better Workplaces.",
+    "mis_p1": "HireTales exists to give hospitality candidates and professionals a safe, independent space to share what recruitment and working life are genuinely like. Not every experience fits inside an exit interview or an annual employee survey—every firsthand voice deserves to be heard.",
+    "mis_why_h2": "Why We Exist",
+    "mis_why_p": "Hospitality runs on people, yet job seekers often have little visibility into shift fairness, management culture, training quality, or interview respect before accepting an offer. We believe honest transparency helps candidates make informed decisions and helps employers build healthier workplaces.",
+    "mis_val_h2": "Core Values",
+    "mis_v1": "<strong>Honesty &amp; Balance:</strong> We welcome praise, constructive criticism, and practical detail equally.",
+    "mis_v2": "<strong>Accessibility:</strong> Contributors should be able to share in the language they are most comfortable writing in.",
+    "mis_v3": "<strong>Constructive Impact:</strong> Our goal is not outrage—it is surfacing recurring patterns that improve talent acquisition and employee experience across hospitality.",
+    "mis_vis_h2": "Long-Term Vision",
+    "mis_vis_p": "Starting with hotels and resorts, HireTales aims to become the most trusted global record of hospitality workplace experiences—and, with separate contributor consent and strict anonymization, a source of responsible HR research insights that elevate industry standards.",
+    "mis_con_h2": "Contact Us",
+    "mis_con_p": "Questions, feedback, or partnership inquiries? Reach us directly at <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "btn_share_story": "Share your story",
+    "mis_btn2": "Read our independence & privacy promise",
+    "pro_h1": "Our Promise: Independence, Moderation & Privacy",
+    "pro_lead": "How HireTales protects contributors, stays independent from employers, and keeps moderation fair.",
+    "pro_s1_h2": "1. Strict Independence",
+    "pro_s1_1": "Employers cannot pay to improve rankings, earn awards, or remove legitimate criticism.",
+    "pro_s1_2": "Advertising or sponsorships have zero influence over moderation decisions or scores.",
+    "pro_s2_h2": "2. Fair Moderation & Employer Right-of-Reply",
+    "pro_s2_1": "Positive and critical submissions go through the same moderation rules—we screen for spam, abuse, personal identifiers, and coordinated manipulation.",
+    "pro_s2_2": "Anonymous accounts reflect individual firsthand perspectives and cannot be guaranteed as independently verified facts.",
+    "pro_s2_3": "Employers may report privacy violations or factual errors and—in the live platform—will be able to post a clearly labeled official response alongside stories, rather than suppressing criticism.",
+    "pro_s3_h2": "3. Privacy & Responsible Data Use",
+    "pro_s3_1": "<strong>Private verification:</strong> Email addresses are used only for verification and abuse prevention; they are never published and are excluded from external datasets.",
+    "pro_s3_2": "<strong>Separate consent:</strong> Permission to include suitably anonymized stories in external HR research or AI datasets is strictly optional and separate from publishing a story.",
+    "pro_s3_3": "<strong>Right to delete your story:</strong> Changed your mind after submitting? You can request permanent deletion of your story at any time by emailing <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> from the same verification email address you used to submit it.",
+    "pro_s3_4": "<strong>Privacy &amp; compliance:</strong> We are committed to GDPR/KVKK-aligned data handling, private verification storage, and transparent moderation guidelines.",
+    "pro_btn2": "See ranking methodology",
+    "shr_h1": "Share Your Story",
+    "shr_lead": "Describe your firsthand experience interviewing with or working at a hotel, resort, or hospitality employer. No account or public name is required.",
+    "lbl_email": "Email for verification *",
+    "hint_email": "Never shown publicly or included in external datasets. Used solely for verification, moderation, abuse prevention, and confirming any future deletion request (email <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> from this same address if you ever want your story removed).",
+    "lbl_lang": "Submission language",
+    "lbl_type": "Experience type *",
+    "lbl_sector": "Hospitality workplace type *",
+    "opt_choose_sector": "Choose workplace type",
+    "lbl_company": "Hotel, property, or employer *",
+    "ph_company": "Full property name, e.g., Hilton Istanbul Bosphorus",
+    "hint_company": "Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).",
+    "lbl_country": "Country *",
+    "ph_country": "Select or type a country",
+    "lbl_position": "Position / Role *",
+    "ph_position": "e.g., Front Office Agent",
+    "lbl_time": "When did this happen? *",
+    "opt_choose_year": "Choose year",
+    "opt_2022_earlier": "2022 or earlier",
+    "lbl_rating": "Overall experience *",
+    "opt_choose_rating": "Choose rating",
+    "rat_5": "5 / 5 — Excellent",
+    "rat_4": "4 / 5 — Good",
+    "rat_3": "3 / 5 — Mixed",
+    "rat_2": "2 / 5 — Poor",
+    "rat_1": "1 / 5 — Very poor",
+    "lbl_recommend": "Would you recommend this employer or interview process?",
+    "rec_unsure": "Not sure",
+    "rec_yes": "Yes",
+    "rec_no": "No",
+    "lbl_story": "Tell your story *",
+    "ph_story": "What happened? What worked well, and what could be improved?",
+    "note_trans": "Approved stories are automatically translated into all 6 platform languages.",
+    "notice_pii": "Please avoid personal names, email addresses, phone numbers, abusive language, or details that could identify private individuals. Share only your truthful, firsthand experience.",
+    "lbl_research": "I separately permit my suitably anonymized story to be considered for external HR research and AI datasets.",
+    "hint_research": "Optional and not required to submit. Public posting and external dataset consent are separate choices.",
+    "btn_submit": "Submit for review",
+    "hint_terms": "By submitting, you agree to our <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Privacy Notice &amp; Terms of Use</a>.",
+    "leg_h1": "Privacy Notice & Terms of Use",
+    "leg_upd": "Last updated: December 29, 2026 · Contact: <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Privacy Notice (GDPR & KVKK Aligned)",
+    "leg_p1": "<strong>What we collect:</strong> When you submit a story, we collect the public workplace details you enter (workplace type, employer/property name, country, role, timeframe, rating, recommendation, language, and story text) plus your private verification email address and your optional research/AI dataset preference.",
+    "leg_p2": "<strong>How we use your email:</strong> Your verification email is used strictly for moderation, abuse prevention, and confirming any future deletion or consent-withdrawal request. It is <strong>never</strong> published publicly, sold, or included in external datasets.",
+    "leg_p3": "<strong>Storage &amp; security:</strong> Submissions are stored in a secured database with strict access controls so only authorized HireTales moderators can review pending stories or access verification emails.",
+    "leg_p4": "<strong>Optional research/AI dataset consent:</strong> Public posting and optional inclusion of suitably anonymized stories in external HR research or AI datasets are separate choices. Opting in is never required to submit a story.",
+    "leg_p5": "<strong>Your rights (access, deletion &amp; withdrawal):</strong> You may request permanent deletion of your story or withdraw optional dataset consent at any time by emailing <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> from the same email address used to submit it.",
+    "leg_t_h2": "Terms of Use & Community Guidelines",
+    "leg_t1": "<strong>Firsthand, truthful accounts only:</strong> Stories must reflect your own genuine interview or employment experience.",
+    "leg_t2": "<strong>No personal identifiers or abuse:</strong> Do not include private individuals' full names, email addresses, phone numbers, hate speech, harassment, threats, or confidential business/trade secrets.",
+    "leg_t3": "<strong>Moderation &amp; independence:</strong> All stories are reviewed before publication. HireTales may reject or remove content that violates these guidelines. Employers and advertisers can never pay to influence rankings or remove legitimate criticism.",
+    "leg_t4": "<strong>Reporting concerns:</strong> Employers or individuals who believe a published story contains private personal data or factual inaccuracies may contact <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> for review.",
+    "leg_t5": "<strong>Disclaimer:</strong> Published stories represent the personal opinions and firsthand perspectives of anonymous contributors and are not independently verified statements of fact by HireTales.",
+    "leg_btn1": "Back to Home",
+    "ftr_text": "HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories",
+    "ftr_legal": "Privacy & Terms"
+  },
+  "tr": {
+    "nav_home": "Ana Sayfa",
+    "nav_rankings": "Sıralamalar",
+    "nav_mission": "Misyonumuz",
+    "nav_promise": "Sözümüz",
+    "nav_share": "Hikâye Paylaş",
+    "hero_pill": "Erken Yayın · Bağımsız moderasyon · Hikâyeler onay sonrası yayınlanır",
+    "hero_h1": "Gerçek Hikâyeler.<br>Daha İyi İş Yerleri.",
+    "hero_lead": "Otel, tatil köyü ve konaklama sektörü profesyonellerinden bağımsız olarak denetlenen mülakat ve iş yeri deneyimleri.",
+    "hero_cta_share": "Anonim paylaş",
+    "hero_cta_rankings": "Sıralamaları incele",
+    "stat1_t": "Bağımsız",
+    "stat1_d": "İşverenler ve reklamverenler sıralamaları, ödülleri veya moderasyonu asla etkileyemez.",
+    "stat2_t": "Anonim",
+    "stat2_d": "Herkese açık profil gerekmez. Gizli e-posta doğrulaması spam ve kötüye kullanımı önler.",
+    "stat3_t": "Çok Dilli",
+    "stat3_d": "Kendi dilinizde yazın; yapay zekâ çevirisi onaylanan hikâyeleri 6 dilde okunabilir kılar.",
+    "explore_h2": "Hikâyeleri Keşfet",
+    "search_ph": "Otel, pozisyon, ülke veya anahtar kelime ara",
+    "flt_all_exp": "Tüm deneyimler",
+    "exp_interview": "Mülakat",
+    "exp_current": "Mevcut çalışan",
+    "exp_former": "Eski çalışan",
+    "flt_all_work": "Tüm iş yerleri",
+    "sec_hotel": "Otel",
+    "sec_resort": "Tatil köyü / Resort",
+    "sec_mgmt": "Otel yönetim şirketi",
+    "sec_rest": "Restoran veya yiyecek-içecek",
+    "sec_other": "Diğer konaklama işletmesi",
+    "sort_newest": "Sırala: En yeni",
+    "sort_highest": "Sırala: En yüksek puan",
+    "sort_lowest": "Sırala: En düşük puan",
+    "rank_h1": "Aday & Çalışan Sıralamaları",
+    "rank_lead": "Sıralamalar yalnızca her işletme için yeterli sayıda bağımsız olarak denetlenmiş hikâye toplandığında açılır. Reklam veya ücretli ödüllerden asla etkilenmez.",
+    "rank_c1_t": "Adayların Favorileri",
+    "rank_c1_d": "En yüksek puanlı mülakat ve işe alım deneyimleri. Yeterli yorum bekleniyor.",
+    "rank_c2_t": "Çalışanların Favorileri",
+    "rank_c2_d": "En yüksek puanlı günlük iş yeri kültürleri. Yeterli yorum bekleniyor.",
+    "rank_c3_t": "En Düşük Puanlı Deneyimler",
+    "rank_c3_d": "Tekrarlayan, denetlenmiş sorunların bildirildiği işletmeler—yalnızca yeterli örneklem ve adalet kontrolleri sağlandığında yayınlanır.",
+    "rank_method": "<strong>Önerilen Metodoloji:</strong> İşveren veya tesis başına en az 20 onaylı yorum, yayınlanan örneklem sayıları, güncellik ağırlıklandırması ve küçük örneklemler için istatistiksel düzeltme (örn. Bayes yumuşatması). Henüz canlı sıralama gösterilmemektedir.",
+    "rank_btn1": "Hikâye katkısında bulun",
+    "rank_btn2": "Moderasyon ve adalet kurallarımızı oku",
+    "mis_h1": "Misyonumuz",
+    "mis_tag": "Gerçek Hikâyeler. Daha İyi İş Yerleri.",
+    "mis_p1": "HireTales, konaklama sektörü adaylarına ve profesyonellerine işe alım ve çalışma hayatının gerçekte nasıl olduğunu paylaşabilecekleri güvenli ve bağımsız bir alan sunmak için var. Her deneyim bir çıkış mülakatına veya yıllık çalışan anketine sığmaz—her birinci elden ses duyulmayı hak eder.",
+    "mis_why_h2": "Neden Varız",
+    "mis_why_p": "Konaklama sektörü insanla yürür; ancak iş arayanlar bir teklifi kabul etmeden önce vardiya adaleti, yönetim kültürü, eğitim kalitesi veya mülakat saygısı hakkında çok az bilgiye sahiptir. Şeffaflığın adayların bilinçli kararlar almasına ve işverenlerin daha sağlıklı iş yerleri kurmasına yardımcı olduğuna inanıyoruz.",
+    "mis_val_h2": "Temel Değerlerimiz",
+    "mis_v1": "<strong>Dürüstlük ve Denge:</strong> Övgüyü, yapıcı eleştiriyi ve pratik detayları eşit şekilde karşılıyoruz.",
+    "mis_v2": "<strong>Erişilebilirlik:</strong> Katkıda bulunanlar kendilerini en rahat hissettikleri dilde yazabilmelidir.",
+    "mis_v3": "<strong>Yapıcı Etki:</strong> Amacımız öfke değil; konaklama sektöründe işe alımı ve çalışan deneyimini iyileştirecek tekrarlayan kalıpları ortaya çıkarmaktır.",
+    "mis_vis_h2": "Uzun Vadeli Vizyon",
+    "mis_vis_p": "Oteller ve tatil köyleriyle başlayarak HireTales, konaklama sektörü iş yeri deneyimlerinin en güvenilir küresel kaydı olmayı—ve ayrı onay ile sıkı anonimleştirme altında sektör standartlarını yükselten sorumlu İK araştırmalarına kaynak sunmayı hedefler.",
+    "mis_con_h2": "Bize Ulaşın",
+    "mis_con_p": "Sorularınız, geri bildirimleriniz veya iş birliği talepleriniz için doğrudan <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> adresinden ulaşabilirsiniz.",
+    "btn_share_story": "Hikâyeni paylaş",
+    "mis_btn2": "Bağımsızlık ve gizlilik sözümüzü oku",
+    "pro_h1": "Sözümüz: Bağımsızlık, Moderasyon ve Gizlilik",
+    "pro_lead": "HireTales katkıda bulunanları nasıl korur, işverenlerden nasıl bağımsız kalır ve moderasyonu nasıl adil tutar.",
+    "pro_s1_h2": "1. Kesin Bağımsızlık",
+    "pro_s1_1": "İşverenler sıralamalarını yükseltmek, ödül kazanmak veya meşru eleştirileri kaldırmak için ödeme yapamaz.",
+    "pro_s1_2": "Reklamların veya sponsorlukların moderasyon kararları veya puanlar üzerinde sıfır etkisi vardır.",
+    "pro_s2_h2": "2. Adil Moderasyon ve İşveren Yanıt Hakkı",
+    "pro_s2_1": "Olumlu ve eleştirel tüm gönderiler aynı moderasyon kurallarından geçer—spam, hakaret, kişisel bilgiler ve manipülasyon kontrol edilir.",
+    "pro_s2_2": "Anonim paylaşımlar bireysel birinci elden deneyimleri yansıtır ve bağımsız olarak doğrulanmış kesin olgular olarak garanti edilemez.",
+    "pro_s2_3": "İşverenler gizlilik ihlallerini veya maddi hataları bildirebilir ve eleştiriyi bastırmak yerine hikâyelerin yanında açıkça etiketlenmiş resmi yanıt paylaşabilir.",
+    "pro_s3_h2": "3. Gizlilik ve Sorumlu Veri Kullanımı",
+    "pro_s3_1": "<strong>Gizli doğrulama:</strong> E-posta adresleri yalnızca doğrulama ve kötüye kullanımı önleme amacıyla kullanılır; asla yayınlanmaz ve harici veri setlerine dahil edilmez.",
+    "pro_s3_2": "<strong>Ayrı onay:</strong> Uygun şekilde anonimleştirilmiş hikâyelerin harici İK araştırmaları veya yapay zekâ veri setlerinde yer alması tamamen isteğe bağlıdır ve yayınlamadan ayrıdır.",
+    "pro_s3_3": "<strong>Hikâyeni silme hakkı:</strong> Gönderdikten sonra fikrini mi değiştirdin? Gönderim sırasında kullandığın doğrulama e-posta adresinden <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> adresine yazarak kalıcı silme talebinde bulunabilirsin.",
+    "pro_s3_4": "<strong>Gizlilik ve uyum:</strong> KVKK/GDPR uyumlu veri işleme, güvenli doğrulama saklama ve şeffaf moderasyon ilkelerine bağlıyız.",
+    "pro_btn2": "Sıralama metodolojisini gör",
+    "shr_h1": "Hikâyeni Paylaş",
+    "shr_lead": "Bir otel, tatil köyü veya konaklama işletmesindeki mülakat veya çalışma deneyimini paylaş. Hesap veya açık isim gerekmez.",
+    "lbl_email": "Doğrulama e-postası *",
+    "hint_email": "Asla herkese açık gösterilmez veya harici veri setlerine eklenmez. Yalnızca doğrulama, moderasyon, kötüye kullanımı önleme ve gelecekteki silme taleplerini teyit etmek için kullanılır (hikâyeni kaldırmak istersen aynı adresten <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> adresine yazabilirsin).",
+    "lbl_lang": "Gönderim dili",
+    "lbl_type": "Deneyim türü *",
+    "lbl_sector": "İşletme türü *",
+    "opt_choose_sector": "İşletme türü seçin",
+    "lbl_company": "Otel, tesis veya işveren *",
+    "ph_company": "Tam tesis adı, örn. Hilton Istanbul Bosphorus",
+    "hint_company": "Tam alt marka ve tesis/semt adını yazın (sadece <em>Hilton Istanbul</em> yerine <em>DoubleTree by Hilton Istanbul – Moda</em> gibi).",
+    "lbl_country": "Ülke *",
+    "ph_country": "Ülke seçin veya yazın",
+    "lbl_position": "Pozisyon / Rol *",
+    "ph_position": "örn. Ön Büro Görevlisi",
+    "lbl_time": "Ne zaman gerçekleşti? *",
+    "opt_choose_year": "Yıl seçin",
+    "opt_2022_earlier": "2022 veya öncesi",
+    "lbl_rating": "Genel deneyim *",
+    "opt_choose_rating": "Puan seçin",
+    "rat_5": "5 / 5 — Mükemmel",
+    "rat_4": "4 / 5 — İyi",
+    "rat_3": "3 / 5 — Karışık",
+    "rat_2": "2 / 5 — Kötü",
+    "rat_1": "1 / 5 — Çok kötü",
+    "lbl_recommend": "Bu işvereni veya mülakat sürecini tavsiye eder misiniz?",
+    "rec_unsure": "Emin değilim",
+    "rec_yes": "Evet",
+    "rec_no": "Hayır",
+    "lbl_story": "Hikâyeni anlat *",
+    "ph_story": "Neler oldu? Neler iyi çalıştı ve neler geliştirilebilir?",
+    "note_trans": "Onaylanan hikâyeler otomatik olarak 6 platform diline çevrilir.",
+    "notice_pii": "Lütfen kişi isimleri, e-posta adresleri, telefon numaraları, hakaret veya özel kişileri tanımlayabilecek ayrıntılar paylaşmayın. Yalnızca gerçek, birinci elden deneyiminizi yazın.",
+    "lbl_research": "Uygun şekilde anonimleştirilmiş hikâyemin harici İK araştırmaları ve yapay zekâ veri setleri için değerlendirilmesine ayrıca izin veriyorum.",
+    "hint_research": "İsteğe bağlıdır, gönderim için zorunlu değildir. Yayınlama ve veri seti onayı ayrı tercihlerdir.",
+    "btn_submit": "İncelemeye gönder",
+    "hint_terms": "Göndererek <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Gizlilik Bildirimi ve Kullanım Koşullarımızı</a> kabul etmiş olursunuz.",
+    "leg_h1": "Gizlilik Bildirimi ve Kullanım Koşulları",
+    "leg_upd": "Son güncelleme: 29 Aralık 2026 · İletişim: <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Gizlilik Bildirimi (KVKK & GDPR Uyumlu)",
+    "leg_p1": "<strong>Ne topluyoruz:</strong> Bir hikâye gönderdiğinizde girdiğiniz genel iş yeri bilgilerini (işletme türü, otel/işveren adı, ülke, rol, yıl, puan, tavsiye, dil ve hikâye metni) ile gizli doğrulama e-posta adresinizi ve isteğe bağlı araştırma/yapay zekâ onay tercihinizi toplarız.",
+    "leg_p2": "<strong>E-postanızı nasıl kullanıyoruz:</strong> Doğrulama e-postanız yalnızca moderasyon, kötüye kullanımı önleme ve gelecekteki silme veya onay geri çekme taleplerini doğrulamak için kullanılır. <strong>Asla</strong> yayınlanmaz, satılmaz veya harici veri setlerine dahil edilmez.",
+    "leg_p3": "<strong>Saklama ve güvenlik:</strong> Gönderiler, yalnızca yetkili HireTales moderatörlerinin bekleyen hikâyeleri ve doğrulama e-postalarını görebileceği sıkı erişim kontrollerine sahip güvenli bir veritabanında saklanır.",
+    "leg_p4": "<strong>İsteğe bağlı araştırma/yapay zekâ onayı:</strong> Yayınlama ve anonimleştirilmiş hikâyelerin harici İK araştırmaları veya yapay zekâ veri setlerine dahil edilmesi ayrı tercihlerdir. Onay vermek gönderim için hiçbir zaman zorunlu değildir.",
+    "leg_p5": "<strong>Haklarınız (erişim, silme ve geri çekme):</strong> Hikâyenizin kalıcı olarak silinmesini veya isteğe bağlı veri seti onayını geri çekmeyi, gönderimde kullandığınız e-posta adresinden <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> adresine yazarak istediğiniz zaman talep edebilirsiniz.",
+    "leg_t_h2": "Kullanım Koşulları ve Topluluk Kuralları",
+    "leg_t1": "<strong>Yalnızca birinci elden, gerçek deneyimler:</strong> Hikâyeler kendi gerçek mülakat veya çalışma deneyiminizi yansıtmalıdır.",
+    "leg_t2": "<strong>Kişisel veri veya hakaret yok:</strong> Özel kişilerin tam adlarını, e-postalarını, telefon numaralarını, nefret söylemini, tacizi, tehditleri veya gizli ticari sırları eklemeyin.",
+    "leg_t3": "<strong>Moderasyon ve bağımsızlık:</strong> Tüm hikâyeler yayınlanmadan önce incelenir. HireTales kurallara aykırı içerikleri reddedebilir veya kaldırabilir. İşverenler ve reklamverenler sıralamaları etkilemek veya meşru eleştirileri kaldırmak için asla ödeme yapamaz.",
+    "leg_t4": "<strong>Endişeleri bildirme:</strong> Yayınlanan bir hikâyenin özel kişisel veri veya maddi hata içerdiğini düşünen işverenler veya kişiler inceleme için <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> adresine ulaşabilir.",
+    "leg_t5": "<strong>Sorumluluk reddi:</strong> Yayınlanan hikâyeler anonim kullanıcıların kişisel görüş ve deneyimlerini yansıtır; HireTales tarafından bağımsız olarak doğrulanmış olgu beyanları değildir.",
+    "leg_btn1": "Ana Sayfaya Dön",
+    "ftr_text": "HireTales · Gerçek Hikâyeler. Daha İyi İş Yerleri. · Bağımsız denetimli konaklama hikâyeleri",
+    "ftr_legal": "Gizlilik & Koşullar"
+  },
+  "de": {
+    "nav_home": "Startseite",
+    "nav_rankings": "Rankings",
+    "nav_mission": "Unsere Mission",
+    "nav_promise": "Unser Versprechen",
+    "nav_share": "Geschichte teilen",
+    "hero_pill": "Früher Start · Unabhängig moderiert · Veröffentlichung nach Prüfung",
+    "hero_h1": "Echte Geschichten.<br>Bessere Arbeitsplätze.",
+    "hero_lead": "Unabhängig moderierte Bewerbungs- und Arbeitserfahrungen aus Hotels, Resorts und der Hotellerie.",
+    "hero_cta_share": "Anonym teilen",
+    "hero_cta_rankings": "Rankings entdecken",
+    "stat1_t": "Unabhängig",
+    "stat1_d": "Arbeitgeber und Werbekunden können Rankings, Auszeichnungen oder Moderation niemals beeinflussen.",
+    "stat2_t": "Anonym",
+    "stat2_d": "Kein öffentliches Profil nötig. Private E-Mail-Bestätigung verhindert Spam und Missbrauch.",
+    "stat3_t": "Mehrsprachig",
+    "stat3_d": "Schreiben Sie in Ihrer Sprache; KI-Übersetzung macht freigegebene Geschichten in 6 Sprachen lesbar.",
+    "explore_h2": "Geschichten entdecken",
+    "search_ph": "Hotel, Position, Land oder Stichwort suchen",
+    "flt_all_exp": "Alle Erfahrungen",
+    "exp_interview": "Vorstellungsgespräch",
+    "exp_current": "Aktuelle/r Mitarbeiter/in",
+    "exp_former": "Ehemalige/r Mitarbeiter/in",
+    "flt_all_work": "Alle Betriebe",
+    "sec_hotel": "Hotel",
+    "sec_resort": "Resort",
+    "sec_mgmt": "Hotelmanagement-Gesellschaft",
+    "sec_rest": "Restaurant oder Gastronomie",
+    "sec_other": "Sonstiger Gastgewerbebetrieb",
+    "sort_newest": "Sortieren: Neueste",
+    "sort_highest": "Sortieren: Beste Bewertung",
+    "sort_lowest": "Sortieren: Niedrigste Bewertung",
+    "rank_h1": "Kandidaten- & Mitarbeiter-Rankings",
+    "rank_lead": "Rankings werden erst freigeschaltet, sobald genügend unabhängig moderierte Beiträge pro Haus oder Arbeitgeber vorliegen. Niemals durch Werbung beeinflusst.",
+    "rank_c1_t": "Favoriten der Bewerbenden",
+    "rank_c1_d": "Bestbewertete Bewerbungs- und Interviewprozesse. Warten auf genügend Beiträge.",
+    "rank_c2_t": "Favoriten der Mitarbeitenden",
+    "rank_c2_d": "Bestbewertete Arbeitskulturen im Alltag. Warten auf genügend Beiträge.",
+    "rank_c3_t": "Am niedrigsten bewertet",
+    "rank_c3_d": "Betriebe mit wiederkehrenden, moderierten Hinweisen—erst nach Erreichen der Mindestzahl und Fairnessprüfung sichtbar.",
+    "rank_method": "<strong>Geplante Methodik:</strong> Mindestens 20 freigegebene Bewertungen pro Arbeitgeber oder Haus, veröffentlichte Stichprobengrößen, Aktualitätsgewichtung und statistische Anpassung (z. B. Bayes-Glättung). Noch keine Live-Rankings.",
+    "rank_btn1": "Geschichte beitragen",
+    "rank_btn2": "Moderations- & Fairnessregeln lesen",
+    "mis_h1": "Unsere Mission",
+    "mis_tag": "Echte Geschichten. Bessere Arbeitsplätze.",
+    "mis_p1": "HireTales bietet Bewerbenden und Fachkräften der Hotellerie einen sicheren, unabhängigen Ort, um echte Einblicke in Recruiting und Arbeitsalltag zu teilen. Nicht jede Erfahrung passt in ein Austrittsgespräch—jede authentische Stimme verdient Gehör.",
+    "mis_why_h2": "Warum es uns gibt",
+    "mis_why_p": "Die Hotellerie lebt von Menschen, doch Jobsuchende wissen vor der Zusage oft wenig über Schichtplanung, Führungskultur, Einarbeitung oder Wertschätzung im Interview. Ehrliche Transparenz hilft beiden Seiten.",
+    "mis_val_h2": "Grundwerte",
+    "mis_v1": "<strong>Ehrlichkeit &amp; Balance:</strong> Lob, konstruktive Kritik und konkrete Details sind gleichermaßen willkommen.",
+    "mis_v2": "<strong>Zugänglichkeit:</strong> Alle können in der Sprache schreiben, in der sie sich am wohlsten fühlen.",
+    "mis_v3": "<strong>Konstruktive Wirkung:</strong> Unser Ziel ist keine Empörung, sondern wiederkehrende Muster sichtbar zu machen, die das Gastgewerbe verbessern.",
+    "mis_vis_h2": "Langfristige Vision",
+    "mis_vis_p": "Beginnend mit Hotels und Resorts möchte HireTales zur vertrauenswürdigsten globalen Plattform für Arbeitserfahrungen in der Hotellerie werden—und mit separater Zustimmung verantwortungsvolle HR-Forschung unterstützen.",
+    "mis_con_h2": "Kontakt",
+    "mis_con_p": "Fragen, Feedback oder Partnerschaften? Schreiben Sie uns direkt an <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "btn_share_story": "Geschichte teilen",
+    "mis_btn2": "Unabhängigkeits- & Datenschutzversprechen lesen",
+    "pro_h1": "Unser Versprechen: Unabhängigkeit, Moderation & Datenschutz",
+    "pro_lead": "Wie HireTales Beitragende schützt, unabhängig von Arbeitgebern bleibt und fair moderiert.",
+    "pro_s1_h2": "1. Strikte Unabhängigkeit",
+    "pro_s1_1": "Arbeitgeber können weder bessere Rankings noch Auszeichnungen kaufen oder berechtigte Kritik entfernen lassen.",
+    "pro_s1_2": "Werbung oder Sponsoring hat keinerlei Einfluss auf Moderation oder Bewertungen.",
+    "pro_s2_h2": "2. Faire Moderation & Recht auf Stellungnahme",
+    "pro_s2_1": "Positive und kritische Beiträge unterliegen denselben Regeln—wir prüfen auf Spam, Beleidigungen, persönliche Daten und Manipulation.",
+    "pro_s2_2": "Anonyme Beiträge spiegeln persönliche Erfahrungen wider und sind keine unabhängig geprüften Tatsachenbehauptungen.",
+    "pro_s2_3": "Arbeitgeber können Datenschutzverstöße oder sachliche Fehler melden und offiziell Stellung nehmen, statt Kritik zu unterdrücken.",
+    "pro_s3_h2": "3. Datenschutz & verantwortungsvoller Umgang mit Daten",
+    "pro_s3_1": "<strong>Private Verifizierung:</strong> E-Mail-Adressen dienen nur zur Prüfung und Missbrauchsprävention; sie werden niemals veröffentlicht oder weitergegeben.",
+    "pro_s3_2": "<strong>Separate Zustimmung:</strong> Die Nutzung anonymisierter Beiträge für HR-Forschung oder KI-Datensätze ist freiwillig und getrennt von der Veröffentlichung.",
+    "pro_s3_3": "<strong>Recht auf Löschung:</strong> Meinung geändert? Senden Sie jederzeit eine E-Mail von Ihrer Verifizierungsadresse an <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>, um Ihren Beitrag dauerhaft löschen zu lassen.",
+    "pro_s3_4": "<strong>Datenschutz &amp; Compliance:</strong> Wir verpflichten uns zu DSGVO/KVKK-konformer Datenverarbeitung und transparenter Moderation.",
+    "pro_btn2": "Ranking-Methodik ansehen",
+    "shr_h1": "Teilen Sie Ihre Geschichte",
+    "shr_lead": "Schildern Sie Ihre persönliche Bewerbungs- oder Arbeitserfahrung in einem Hotel, Resort oder Gastgewerbebetrieb. Kein Konto oder öffentlicher Name erforderlich.",
+    "lbl_email": "E-Mail zur Verifizierung *",
+    "hint_email": "Wird niemals veröffentlicht oder geteilt. Dient ausschließlich zur Prüfung, Moderation und Bestätigung eventueller Löschanträge (schreiben Sie dafür von derselben Adresse an <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>).",
+    "lbl_lang": "Sprache des Beitrags",
+    "lbl_type": "Art der Erfahrung *",
+    "lbl_sector": "Art des Betriebs *",
+    "opt_choose_sector": "Betriebsart wählen",
+    "lbl_company": "Hotel, Haus oder Arbeitgeber *",
+    "ph_company": "Vollständiger Hausname, z. B. Hilton Istanbul Bosphorus",
+    "hint_company": "Bitte genaue Untermarke und Standort angeben (z. B. <em>DoubleTree by Hilton Istanbul – Moda</em> statt nur <em>Hilton Istanbul</em>).",
+    "lbl_country": "Land *",
+    "ph_country": "Land auswählen oder eingeben",
+    "lbl_position": "Position / Rolle *",
+    "ph_position": "z. B. Front Office Agent",
+    "lbl_time": "Wann war das? *",
+    "opt_choose_year": "Jahr wählen",
+    "opt_2022_earlier": "2022 oder früher",
+    "lbl_rating": "Gesamtbewertung *",
+    "opt_choose_rating": "Bewertung wählen",
+    "rat_5": "5 / 5 — Ausgezeichnet",
+    "rat_4": "4 / 5 — Gut",
+    "rat_3": "3 / 5 — Gemischt",
+    "rat_2": "2 / 5 — Schlecht",
+    "rat_1": "1 / 5 — Sehr schlecht",
+    "lbl_recommend": "Würden Sie diesen Arbeitgeber oder das Bewerbungsverfahren empfehlen?",
+    "rec_unsure": "Unsicher",
+    "rec_yes": "Ja",
+    "rec_no": "Nein",
+    "lbl_story": "Ihre Geschichte *",
+    "ph_story": "Was ist passiert? Was lief gut und was könnte besser sein?",
+    "note_trans": "Freigegebene Geschichten werden automatisch in alle 6 Plattform-Sprachen übersetzt.",
+    "notice_pii": "Bitte vermeiden Sie Personennamen, E-Mail-Adressen, Telefonnummern, Beleidigungen oder Angaben, die Einzelpersonen identifizieren könnten.",
+    "lbl_research": "Ich erlaube separat, dass meine anonymisierte Geschichte für externe HR-Forschung und KI-Datensätze berücksichtigt wird.",
+    "hint_research": "Optional und nicht erforderlich. Veröffentlichung und Datensatz-Zustimmung sind getrennte Entscheidungen.",
+    "btn_submit": "Zur Prüfung einreichen",
+    "hint_terms": "Mit dem Absenden akzeptieren Sie unsere <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Datenschutzhinweise &amp; Nutzungsbedingungen</a>.",
+    "leg_h1": "Datenschutzhinweise & Nutzungsbedingungen",
+    "leg_upd": "Stand: 29. Dezember 2026 · Kontakt: <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Datenschutzhinweise (DSGVO- & KVKK-konform)",
+    "leg_p1": "<strong>Was wir erfassen:</strong> Die von Ihnen angegebenen öffentlichen Arbeitsplatzdaten (Betriebsart, Hotelname, Land, Rolle, Jahr, Bewertung, Empfehlung, Sprache und Text) sowie Ihre private Verifizierungs-E-Mail und optionale Forschungszustimmung.",
+    "leg_p2": "<strong>Verwendung Ihrer E-Mail:</strong> Ausschließlich für Moderation, Missbrauchsschutz und Löschanträge. Sie wird <strong>niemals</strong> veröffentlicht, verkauft oder weitergegeben.",
+    "leg_p3": "<strong>Speicherung &amp; Sicherheit:</strong> Alle Beiträge liegen in einer gesicherten Datenbank mit strikter Zugriffskontrolle für autorisierte HireTales-Moderatoren.",
+    "leg_p4": "<strong>Optionale Forschungs-/KI-Zustimmung:</strong> Die Veröffentlichung und eine mögliche anonymisierte Forschungsnutzung sind getrennte, freiwillige Entscheidungen.",
+    "leg_p5": "<strong>Ihre Rechte (Auskunft, Löschung &amp; Widerruf):</strong> Sie können jederzeit eine dauerhafte Löschung oder den Widerruf per E-Mail an <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> von derselben Adresse anfordern.",
+    "leg_t_h2": "Nutzungsbedingungen & Community-Richtlinien",
+    "leg_t1": "<strong>Nur eigene, wahrheitsgemäße Erfahrungen:</strong> Beiträge müssen auf eigenen Bewerbungs- oder Arbeitserfahrungen beruhen.",
+    "leg_t2": "<strong>Keine persönlichen Daten oder Beleidigungen:</strong> Keine vollständigen Namen von Privatpersonen, Kontaktdaten, Hassrede, Drohungen oder Geschäftsgeheimnisse.",
+    "leg_t3": "<strong>Moderation &amp; Unabhängigkeit:</strong> Alle Beiträge werden vorab geprüft. Arbeitgeber können niemals für bessere Rankings oder das Löschen berechtigter Kritik bezahlen.",
+    "leg_t4": "<strong>Hinweise melden:</strong> Bei Datenschutz- oder sachlichen Bedenken wenden Sie sich bitte an <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "leg_t5": "<strong>Hinweis:</strong> Veröffentlichte Beiträge geben persönliche Meinungen anonymer Nutzender wieder und sind keine von HireTales unabhängig geprüften Tatsachen.",
+    "leg_btn1": "Zurück zur Startseite",
+    "ftr_text": "HireTales · Echte Geschichten. Bessere Arbeitsplätze. · Unabhängig moderierte Hotellerie-Geschichten",
+    "ftr_legal": "Datenschutz & Bedingungen"
+  },
+  "it": {
+    "nav_home": "Home",
+    "nav_rankings": "Classifiche",
+    "nav_mission": "La nostra missione",
+    "nav_promise": "La nostra promessa",
+    "nav_share": "Condividi una storia",
+    "hero_pill": "Lancio iniziale · Moderazione indipendente · Pubblicazione dopo verifica",
+    "hero_h1": "Storie Vere.<br>Ambienti di Lavoro Migliori.",
+    "hero_lead": "Esperienze di colloqui e lavoro moderate in modo indipendente da professionisti di hotel, resort e ospitalità.",
+    "hero_cta_share": "Condividi in anonimo",
+    "hero_cta_rankings": "Esplora classifiche",
+    "stat1_t": "Indipendente",
+    "stat1_d": "Datori di lavoro e inserzionisti non possono mai influenzare classifiche, premi o moderazione.",
+    "stat2_t": "Anonimo",
+    "stat2_d": "Nessun profilo pubblico richiesto. La verifica email privata previene spam e abusi.",
+    "stat3_t": "Multilingue",
+    "stat3_d": "Scrivi nella tua lingua; la traduzione AI rende le storie approvate leggibili in 6 lingue.",
+    "explore_h2": "Esplora le storie",
+    "search_ph": "Cerca hotel, ruolo, paese o parola chiave",
+    "flt_all_exp": "Tutte le esperienze",
+    "exp_interview": "Colloquio",
+    "exp_current": "Dipendente attuale",
+    "exp_former": "Ex dipendente",
+    "flt_all_work": "Tutte le strutture",
+    "sec_hotel": "Hotel",
+    "sec_resort": "Resort",
+    "sec_mgmt": "Società di gestione alberghiera",
+    "sec_rest": "Ristorante o food service",
+    "sec_other": "Altra azienda dell'ospitalità",
+    "sort_newest": "Ordina: Più recenti",
+    "sort_highest": "Ordina: Valutazione più alta",
+    "sort_lowest": "Ordina: Valutazione più bassa",
+    "rank_h1": "Classifiche Candidati & Dipendenti",
+    "rank_lead": "Le classifiche si sbloccheranno solo quando saranno raccolte abbastanza storie moderate per ciascuna struttura. Mai influenzate dalla pubblicità.",
+    "rank_c1_t": "Preferiti dai Candidati",
+    "rank_c1_d": "Migliori esperienze di colloquio e selezione. In attesa di recensioni sufficienti.",
+    "rank_c2_t": "Preferiti dai Dipendenti",
+    "rank_c2_d": "Migliori culture lavorative quotidiane. In attesa di recensioni sufficienti.",
+    "rank_c3_t": "Esperienze con Valutazione Più Bassa",
+    "rank_c3_d": "Strutture con criticità ricorrenti moderate—pubblicate solo al raggiungimento delle soglie di equità.",
+    "rank_method": "<strong>Metodologia proposta:</strong> Minimo 20 recensioni approvate per struttura o datore di lavoro, dimensione del campione visibile, peso temporale e correzione statistica per piccoli campioni. Nessuna classifica attiva al momento.",
+    "rank_btn1": "Contribuisci con una storia",
+    "rank_btn2": "Leggi le regole di moderazione ed equità",
+    "mis_h1": "La Nostra Missione",
+    "mis_tag": "Storie Vere. Ambienti di Lavoro Migliori.",
+    "mis_p1": "HireTales nasce per offrire a candidati e professionisti dell'ospitalità uno spazio sicuro e indipendente dove raccontare com'è davvero lavorare e fare colloqui nel settore. Ogni voce autentica merita di essere ascoltata.",
+    "mis_why_h2": "Perché Esistiamo",
+    "mis_why_p": "L'ospitalità vive di persone, ma chi cerca lavoro ha spesso poca visibilità su turni, management, formazione o rispetto durante i colloqui. Crediamo che la trasparenza aiuti candidati e aziende a crescere.",
+    "mis_val_h2": "Valori Fondamentali",
+    "mis_v1": "<strong>Onestà ed Equilibrio:</strong> Accogliamo allo stesso modo elogi, critiche costruttive e dettagli pratici.",
+    "mis_v2": "<strong>Accessibilità:</strong> Ognuno deve poter scrivere nella lingua in cui si sente più a proprio agio.",
+    "mis_v3": "<strong>Impatto Costruttivo:</strong> Non cerchiamo polemiche, ma schemi ricorrenti per migliorare il lavoro nell'ospitalità.",
+    "mis_vis_h2": "Visione a Lungo Termine",
+    "mis_vis_p": "Partendo da hotel e resort, HireTales punta a diventare il punto di riferimento globale per le esperienze lavorative nell'ospitalità e, con consenso separato e anonimizzazione, una risorsa per la ricerca HR responsabile.",
+    "mis_con_h2": "Contattaci",
+    "mis_con_p": "Domande, feedback o partnership? Scrivici direttamente a <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "btn_share_story": "Condividi la tua storia",
+    "mis_btn2": "Leggi la nostra promessa di indipendenza e privacy",
+    "pro_h1": "La Nostra Promessa: Indipendenza, Moderazione & Privacy",
+    "pro_lead": "Come HireTales protegge chi scrive, resta indipendente dalle aziende e mantiene una moderazione equa.",
+    "pro_s1_h2": "1. Rigorosa Indipendenza",
+    "pro_s1_1": "Le aziende non possono pagare per migliorare classifiche, ottenere premi o rimuovere critiche legittime.",
+    "pro_s1_2": "Pubblicità e sponsorizzazioni non hanno alcuna influenza su moderazione o punteggi.",
+    "pro_s2_h2": "2. Moderazione Equa & Diritto di Replica",
+    "pro_s2_1": "Storie positive e critiche seguono le stesse regole: verifichiamo spam, abusi, dati personali e manipolazioni.",
+    "pro_s2_2": "I racconti anonimi esprimono esperienze personali e non possono essere garantiti come fatti verificati in modo indipendente.",
+    "pro_s2_3": "I datori di lavoro possono segnalare violazioni della privacy o errori fattuali e pubblicare una risposta ufficiale etichettata.",
+    "pro_s3_h2": "3. Privacy & Uso Responsabile dei Dati",
+    "pro_s3_1": "<strong>Verifica privata:</strong> Le email servono solo per verifica e prevenzione abusi; non vengono mai pubblicate né condivise.",
+    "pro_s3_2": "<strong>Consenso separato:</strong> L'inclusione di storie anonimizzate in ricerche HR o dataset AI è del tutto facoltativa e separata dalla pubblicazione.",
+    "pro_s3_3": "<strong>Diritto alla cancellazione:</strong> Hai cambiato idea? Puoi richiedere l'eliminazione definitiva in qualsiasi momento scrivendo a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> dalla stessa email usata per l'invio.",
+    "pro_s3_4": "<strong>Privacy e conformità:</strong> Ci impegniamo al rispetto del GDPR/KVKK, alla protezione dei dati di verifica e a linee guida trasparenti.",
+    "pro_btn2": "Vedi la metodologia delle classifiche",
+    "shr_h1": "Condividi la Tua Storia",
+    "shr_lead": "Racconta la tua esperienza diretta di colloquio o lavoro in un hotel, resort o azienda dell'ospitalità. Nessun account o nome pubblico richiesto.",
+    "lbl_email": "Email per la verifica *",
+    "hint_email": "Mai mostrata pubblicamente o condivisa. Usata solo per verifica, moderazione e per confermare eventuali richieste di cancellazione (scrivi a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> dallo stesso indirizzo).",
+    "lbl_lang": "Lingua della storia",
+    "lbl_type": "Tipo di esperienza *",
+    "lbl_sector": "Tipo di struttura *",
+    "opt_choose_sector": "Scegli il tipo di struttura",
+    "lbl_company": "Hotel, struttura o datore di lavoro *",
+    "ph_company": "Nome completo, es. Hilton Istanbul Bosphorus",
+    "hint_company": "Indica il sub-brand e la sede esatta (es. <em>DoubleTree by Hilton Istanbul – Moda</em>, non solo <em>Hilton Istanbul</em>).",
+    "lbl_country": "Paese *",
+    "ph_country": "Seleziona o digita un paese",
+    "lbl_position": "Ruolo / Posizione *",
+    "ph_position": "es. Front Office Agent",
+    "lbl_time": "Quando è successo? *",
+    "opt_choose_year": "Scegli l'anno",
+    "opt_2022_earlier": "2022 o precedente",
+    "lbl_rating": "Esperienza complessiva *",
+    "opt_choose_rating": "Scegli valutazione",
+    "rat_5": "5 / 5 — Eccellente",
+    "rat_4": "4 / 5 — Buona",
+    "rat_3": "3 / 5 — Mista",
+    "rat_2": "2 / 5 — Scarsa",
+    "rat_1": "1 / 5 — Molto scarsa",
+    "lbl_recommend": "Consiglieresti questo datore di lavoro o processo di selezione?",
+    "rec_unsure": "Non sono sicuro/a",
+    "rec_yes": "Sì",
+    "rec_no": "No",
+    "lbl_story": "Racconta la tua storia *",
+    "ph_story": "Cosa è successo? Cosa ha funzionato bene e cosa si potrebbe migliorare?",
+    "note_trans": "Le storie approvate vengono tradotte automaticamente in tutte le 6 lingue della piattaforma.",
+    "notice_pii": "Evita nomi di persone, email, numeri di telefono, linguaggio offensivo o dettagli che possano identificare singoli individui.",
+    "lbl_research": "Autorizzo separatamente che la mia storia opportunamente anonimizzata sia considerata per ricerche HR esterne e dataset AI.",
+    "hint_research": "Facoltativo e non richiesto per inviare. Pubblicazione e consenso ai dataset sono scelte separate.",
+    "btn_submit": "Invia per revisione",
+    "hint_terms": "Inviando accetti la nostra <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Informativa Privacy e Termini di Utilizzo</a>.",
+    "leg_h1": "Informativa Privacy e Termini di Utilizzo",
+    "leg_upd": "Ultimo aggiornamento: 29 dicembre 2026 · Contatto: <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Informativa Privacy (Conforme GDPR & KVKK)",
+    "leg_p1": "<strong>Cosa raccogliamo:</strong> I dettagli lavorativi pubblici inseriti (tipo di struttura, nome hotel, paese, ruolo, anno, valutazione, consiglio, lingua e testo) più la tua email privata di verifica e la preferenza opzionale per ricerca/AI.",
+    "leg_p2": "<strong>Come usiamo la tua email:</strong> Esclusivamente per moderazione, prevenzione abusi e richieste di cancellazione. Non viene <strong>mai</strong> pubblicata, venduta o condivisa.",
+    "leg_p3": "<strong>Archiviazione e sicurezza:</strong> I contenuti sono salvati in un database protetto accessibile solo ai moderatori autorizzati di HireTales.",
+    "leg_p4": "<strong>Consenso opzionale ricerca/AI:</strong> La pubblicazione e l'eventuale uso anonimizzato per ricerca sono scelte separate e facoltative.",
+    "leg_p5": "<strong>I tuoi diritti (accesso, cancellazione e revoca):</strong> Puoi richiedere in qualsiasi momento la cancellazione permanente scrivendo a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> dalla stessa email usata per l'invio.",
+    "leg_t_h2": "Termini di Utilizzo e Linee Guida",
+    "leg_t1": "<strong>Solo esperienze dirette e veritiere:</strong> Le storie devono riflettere la tua reale esperienza di colloquio o lavoro.",
+    "leg_t2": "<strong>Nessun dato personale o abuso:</strong> Non includere nomi completi di privati, email, telefoni, linguaggio d'odio, minacce o segreti aziendali.",
+    "leg_t3": "<strong>Moderazione e indipendenza:</strong> Ogni storia viene esaminata prima della pubblicazione. Le aziende non possono mai pagare per modificare classifiche o rimuovere critiche legittime.",
+    "leg_t4": "<strong>Segnalazioni:</strong> Per segnalare dati personali o inesattezze fattuali, scrivi a <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "leg_t5": "<strong>Disclaimer:</strong> Le storie pubblicate rappresentano opinioni personali di contributori anonimi e non fatti verificati in modo indipendente da HireTales.",
+    "leg_btn1": "Torna alla Home",
+    "ftr_text": "HireTales · Storie Vere. Ambienti di Lavoro Migliori. · Storie di ospitalità moderate in modo indipendente",
+    "ftr_legal": "Privacy & Termini"
+  },
+  "es": {
+    "nav_home": "Inicio",
+    "nav_rankings": "Rankings",
+    "nav_mission": "Nuestra Misión",
+    "nav_promise": "Nuestra Promesa",
+    "nav_share": "Compartir historia",
+    "hero_pill": "Lanzamiento inicial · Moderación independiente · Publicación tras revisión",
+    "hero_h1": "Historias Reales.<br>Mejores Lugares de Trabajo.",
+    "hero_lead": "Experiencias de entrevistas y trabajo moderadas de forma independiente por profesionales de hoteles y resorts.",
+    "hero_cta_share": "Compartir de forma anónima",
+    "hero_cta_rankings": "Explorar rankings",
+    "stat1_t": "Independiente",
+    "stat1_d": "Los empleadores y anunciantes nunca pueden influir en rankings, premios ni moderación.",
+    "stat2_t": "Anónimo",
+    "stat2_d": "Sin perfil público. La verificación privada por correo evita el spam y los abusos.",
+    "stat3_t": "Multilingüe",
+    "stat3_d": "Escribe en tu idioma; la traducción con IA hace legibles las historias aprobadas en 6 idiomas.",
+    "explore_h2": "Explorar historias",
+    "search_ph": "Buscar hotel, puesto, país o palabra clave",
+    "flt_all_exp": "Todas las experiencias",
+    "exp_interview": "Entrevista",
+    "exp_current": "Empleado/a actual",
+    "exp_former": "Exempleado/a",
+    "flt_all_work": "Todos los establecimientos",
+    "sec_hotel": "Hotel",
+    "sec_resort": "Resort",
+    "sec_mgmt": "Empresa de gestión hotelera",
+    "sec_rest": "Restaurante o restauración",
+    "sec_other": "Otro negocio de hostelería",
+    "sort_newest": "Ordenar: Más recientes",
+    "sort_highest": "Ordenar: Mejor valoradas",
+    "sort_lowest": "Ordenar: Peor valoradas",
+    "rank_h1": "Rankings de Candidatos y Empleados",
+    "rank_lead": "Los rankings se activarán solo cuando haya suficientes historias moderadas por establecimiento. Nunca influidos por publicidad ni premios pagados.",
+    "rank_c1_t": "Favoritos de Candidatos",
+    "rank_c1_d": "Procesos de entrevista mejor valorados. En espera de reseñas suficientes.",
+    "rank_c2_t": "Favoritos de Empleados",
+    "rank_c2_d": "Culturas laborales mejor valoradas. En espera de reseñas suficientes.",
+    "rank_c3_t": "Experiencias Peor Valoradas",
+    "rank_c3_d": "Establecimientos con incidencias recurrentes moderadas—publicados solo al cumplir los umbrales de equidad.",
+    "rank_method": "<strong>Metodología propuesta:</strong> Mínimo 20 reseñas aprobadas por establecimiento o empleador, tamaños de muestra públicos, ponderación temporal y ajuste estadístico para muestras pequeñas. Aún no hay rankings activos.",
+    "rank_btn1": "Aportar una historia",
+    "rank_btn2": "Leer reglas de moderación y equidad",
+    "mis_h1": "Nuestra Misión",
+    "mis_tag": "Historias Reales. Mejores Lugares de Trabajo.",
+    "mis_p1": "HireTales existe para ofrecer a candidatos y profesionales de la hostelería un espacio seguro e independiente donde compartir cómo son realmente la selección y el trabajo diario. Toda voz auténtica merece ser escuchada.",
+    "mis_why_h2": "Por Qué Existimos",
+    "mis_why_p": "La hostelería funciona gracias a las personas, pero quienes buscan empleo suelen tener poca visibilidad sobre turnos, liderazgo, formación o trato en entrevistas. La transparencia ayuda a todos.",
+    "mis_val_h2": "Valores Fundamentales",
+    "mis_v1": "<strong>Honestidad y Equilibrio:</strong> Valoramos por igual elogios, críticas constructivas y detalles prácticos.",
+    "mis_v2": "<strong>Accesibilidad:</strong> Cada persona puede escribir en el idioma con el que se sienta más cómoda.",
+    "mis_v3": "<strong>Impacto Constructivo:</strong> Nuestro objetivo no es la polémica, sino detectar patrones que mejoren el sector.",
+    "mis_vis_h2": "Visión a Largo Plazo",
+    "mis_vis_p": "Comenzando por hoteles y resorts, HireTales aspira a ser la referencia global de experiencias laborales en hostelería y, con consentimiento separado y anonimización estricta, apoyar la investigación responsable en RR. HH.",
+    "mis_con_h2": "Contacto",
+    "mis_con_p": "¿Preguntas, sugerencias o colaboraciones? Escríbenos directamente a <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "btn_share_story": "Compartir tu historia",
+    "mis_btn2": "Leer nuestra promesa de independencia y privacidad",
+    "pro_h1": "Nuestra Promesa: Independencia, Moderación y Privacidad",
+    "pro_lead": "Cómo HireTales protege a quienes colaboran, mantiene su independencia y garantiza una moderación justa.",
+    "pro_s1_h2": "1. Independencia Estricta",
+    "pro_s1_1": "Los empleadores no pueden pagar para mejorar rankings, obtener premios ni eliminar críticas legítimas.",
+    "pro_s1_2": "La publicidad o los patrocinios no tienen ninguna influencia en la moderación ni en las puntuaciones.",
+    "pro_s2_h2": "2. Moderación Justa y Derecho de Réplica",
+    "pro_s2_1": "Las historias positivas y críticas siguen las mismas normas: filtramos spam, insultos, datos personales y manipulación.",
+    "pro_s2_2": "Los relatos anónimos reflejan experiencias personales y no pueden garantizarse como hechos verificados de forma independiente.",
+    "pro_s2_3": "Los empleadores pueden informar de errores o problemas de privacidad y publicar una respuesta oficial claramente identificada.",
+    "pro_s3_h2": "3. Privacidad y Uso Responsable de Datos",
+    "pro_s3_1": "<strong>Verificación privada:</strong> Los correos solo se usan para verificación y prevención de abusos; nunca se publican ni se comparten.",
+    "pro_s3_2": "<strong>Consentimiento separado:</strong> Incluir historias anonimizadas en investigación de RR. HH. o conjuntos de datos de IA es opcional e independiente.",
+    "pro_s3_3": "<strong>Derecho a eliminar tu historia:</strong> ¿Cambiaste de opinión? Solicita la eliminación permanente en cualquier momento escribiendo a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> desde el mismo correo usado al enviarla.",
+    "pro_s3_4": "<strong>Privacidad y cumplimiento:</strong> Nos comprometemos con un manejo de datos alineado con RGPD/KVKK y normas claras.",
+    "pro_btn2": "Ver metodología de rankings",
+    "shr_h1": "Comparte Tu Historia",
+    "shr_lead": "Cuéntanos tu experiencia directa en una entrevista o trabajo en un hotel, resort o empresa de hostelería. Sin cuenta ni nombre público.",
+    "lbl_email": "Correo de verificación *",
+    "hint_email": "Nunca se muestra públicamente ni se comparte. Se usa solo para verificación, moderación y confirmar futuras solicitudes de eliminación (escribe a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> desde esta misma dirección).",
+    "lbl_lang": "Idioma del envío",
+    "lbl_type": "Tipo de experiencia *",
+    "lbl_sector": "Tipo de establecimiento *",
+    "opt_choose_sector": "Elige el tipo de establecimiento",
+    "lbl_company": "Hotel, establecimiento o empleador *",
+    "ph_company": "Nombre completo, ej. Hilton Istanbul Bosphorus",
+    "hint_company": "Incluye la submarca y ubicación exacta (ej. <em>DoubleTree by Hilton Istanbul – Moda</em>, no solo <em>Hilton Istanbul</em>).",
+    "lbl_country": "País *",
+    "ph_country": "Selecciona o escribe un país",
+    "lbl_position": "Puesto / Rol *",
+    "ph_position": "ej. Recepcionista",
+    "lbl_time": "¿Cuándo ocurrió? *",
+    "opt_choose_year": "Elige el año",
+    "opt_2022_earlier": "2022 o anterior",
+    "lbl_rating": "Experiencia general *",
+    "opt_choose_rating": "Elige valoración",
+    "rat_5": "5 / 5 — Excelente",
+    "rat_4": "4 / 5 — Buena",
+    "rat_3": "3 / 5 — Mixta",
+    "rat_2": "2 / 5 — Mala",
+    "rat_1": "1 / 5 — Muy mala",
+    "lbl_recommend": "¿Recomendarías este empleador o proceso de entrevista?",
+    "rec_unsure": "No estoy seguro/a",
+    "rec_yes": "Sí",
+    "rec_no": "No",
+    "lbl_story": "Cuenta tu historia *",
+    "ph_story": "¿Qué ocurrió? ¿Qué funcionó bien y qué podría mejorar?",
+    "note_trans": "Las historias aprobadas se traducen automáticamente a los 6 idiomas de la plataforma.",
+    "notice_pii": "Evita nombres de personas, correos, teléfonos, lenguaje ofensivo o detalles que identifiquen a particulares. Comparte solo tu experiencia real.",
+    "lbl_research": "Autorizo por separado que mi historia debidamente anonimizada sea considerada para investigación externa de RR. HH. y conjuntos de datos de IA.",
+    "hint_research": "Opcional y no obligatorio para enviar. La publicación y el consentimiento de datos son elecciones separadas.",
+    "btn_submit": "Enviar a revisión",
+    "hint_terms": "Al enviar aceptas nuestro <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Aviso de Privacidad y Términos de Uso</a>.",
+    "leg_h1": "Aviso de Privacidad y Términos de Uso",
+    "leg_upd": "Última actualización: 29 de diciembre de 2026 · Contacto: <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Aviso de Privacidad (Alineado con RGPD y KVKK)",
+    "leg_p1": "<strong>Qué recopilamos:</strong> Los datos públicos del lugar de trabajo que introduces (tipo, hotel, país, puesto, año, valoración, recomendación, idioma y texto), además de tu correo privado de verificación y preferencia opcional de investigación/IA.",
+    "leg_p2": "<strong>Uso de tu correo:</strong> Exclusivamente para moderación, prevención de abusos y confirmar solicitudes de eliminación. <strong>Nunca</strong> se publica, vende ni comparte.",
+    "leg_p3": "<strong>Almacenamiento y seguridad:</strong> Los envíos se guardan en una base de datos segura con acceso restringido a moderadores autorizados.",
+    "leg_p4": "<strong>Consentimiento opcional de investigación/IA:</strong> Publicar y autorizar el uso anonimizado para investigación son decisiones independientes y opcionales.",
+    "leg_p5": "<strong>Tus derechos (acceso, eliminación y revocación):</strong> Puedes pedir la eliminación permanente en cualquier momento escribiendo a <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> desde el mismo correo.",
+    "leg_t_h2": "Términos de Uso y Normas de la Comunidad",
+    "leg_t1": "<strong>Solo experiencias reales de primera mano:</strong> Los relatos deben reflejar tu propia experiencia laboral o de entrevista.",
+    "leg_t2": "<strong>Sin datos personales ni abusos:</strong> No incluyas nombres completos de particulares, correos, teléfonos, discursos de odio, amenazas ni secretos comerciales.",
+    "leg_t3": "<strong>Moderación e independencia:</strong> Revisamos cada historia antes de publicarla. Los empleadores nunca pueden pagar para alterar rankings ni borrar críticas legítimas.",
+    "leg_t4": "<strong>Informar de incidencias:</strong> Para señalar datos personales o inexactitudes, escríbenos a <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "leg_t5": "<strong>Aviso:</strong> Las historias reflejan opiniones personales de colaboradores anónimos y no afirmaciones verificadas de forma independiente por HireTales.",
+    "leg_btn1": "Volver al Inicio",
+    "ftr_text": "HireTales · Historias Reales. Mejores Lugares de Trabajo. · Historias de hostelería moderadas de forma independiente",
+    "ftr_legal": "Privacidad y Términos"
+  },
+  "fr": {
+    "nav_home": "Accueil",
+    "nav_rankings": "Classements",
+    "nav_mission": "Notre Mission",
+    "nav_promise": "Notre Promesse",
+    "nav_share": "Partager une histoire",
+    "hero_pill": "Lancement initial · Modération indépendante · Publication après examen",
+    "hero_h1": "Vraies Histoires.<br>Meilleurs Lieux de Travail.",
+    "hero_lead": "Expériences d’entretien et de travail modérées en toute indépendance par des professionnels de l’hôtellerie.",
+    "hero_cta_share": "Partager anonymement",
+    "hero_cta_rankings": "Voir les classements",
+    "stat1_t": "Indépendant",
+    "stat1_d": "Les employeurs et annonceurs ne peuvent jamais influencer les classements, prix ou la modération.",
+    "stat2_t": "Anonyme",
+    "stat2_d": "Aucun profil public requis. La vérification privée par e-mail protège contre le spam et les abus.",
+    "stat3_t": "Multilingue",
+    "stat3_d": "Écrivez dans votre langue ; la traduction IA rend les histoires approuvées lisibles en 6 langues.",
+    "explore_h2": "Explorer les histoires",
+    "search_ph": "Rechercher hôtel, poste, pays ou mot-clé",
+    "flt_all_exp": "Toutes les expériences",
+    "exp_interview": "Entretien",
+    "exp_current": "Employé(e) actuel(le)",
+    "exp_former": "Ancien(ne) employé(e)",
+    "flt_all_work": "Tous les établissements",
+    "sec_hotel": "Hôtel",
+    "sec_resort": "Resort",
+    "sec_mgmt": "Société de gestion hôtelière",
+    "sec_rest": "Restaurant ou restauration",
+    "sec_other": "Autre entreprise d’hôtellerie",
+    "sort_newest": "Trier : Plus récents",
+    "sort_highest": "Trier : Mieux notés",
+    "sort_lowest": "Trier : Moins bien notés",
+    "rank_h1": "Classements Candidats & Employés",
+    "rank_lead": "Les classements s’ouvriront uniquement lorsque suffisamment d’histoires modérées auront été recueillies par établissement. Jamais influencés par la publicité.",
+    "rank_c1_t": "Favoris des Candidats",
+    "rank_c1_d": "Meilleures expériences d’entretien et de recrutement. En attente d’avis suffisants.",
+    "rank_c2_t": "Favoris des Employés",
+    "rank_c2_d": "Meilleures cultures de travail au quotidien. En attente d’avis suffisants.",
+    "rank_c3_t": "Expériences les Moins Bien Notées",
+    "rank_c3_d": "Établissements présentant des remarques récurrentes modérées—publiés uniquement si les seuils d’équité sont atteints.",
+    "rank_method": "<strong>Méthodologie proposée :</strong> Minimum 20 avis approuvés par établissement ou employeur, tailles d’échantillon publiées, pondération temporelle et ajustement statistique pour les petits échantillons. Aucun classement actif pour le moment.",
+    "rank_btn1": "Partager une histoire",
+    "rank_btn2": "Lire nos règles de modération et d’équité",
+    "mis_h1": "Notre Mission",
+    "mis_tag": "Vraies Histoires. Meilleurs Lieux de Travail.",
+    "mis_p1": "HireTales offre aux candidats et professionnels de l’hôtellerie un espace sûr et indépendant pour partager la réalité du recrutement et du travail quotidien. Chaque voix authentique mérite d’être entendue.",
+    "mis_why_h2": "Pourquoi Nous Existons",
+    "mis_why_p": "L’hôtellerie repose sur l’humain, mais les candidats manquent souvent de visibilité sur les plannings, le management, la formation ou le respect en entretien. La transparence bénéficie à tous.",
+    "mis_val_h2": "Valeurs Fondamentales",
+    "mis_v1": "<strong>Honnêteté &amp; Équilibre :</strong> Nous accueillons aussi bien les compliments, les critiques constructives que les détails pratiques.",
+    "mis_v2": "<strong>Accessibilité :</strong> Chacun doit pouvoir s’exprimer dans la langue avec laquelle il est le plus à l’aise.",
+    "mis_v3": "<strong>Impact Constructif :</strong> Notre objectif n’est pas la polémique, mais d’identifier les tendances qui améliorent le secteur.",
+    "mis_vis_h2": "Vision à Long Terme",
+    "mis_vis_p": "En commençant par les hôtels et resorts, HireTales vise à devenir la référence mondiale des expériences professionnelles en hôtellerie—et, avec consentement séparé et anonymisation stricte, soutenir une recherche RH responsable.",
+    "mis_con_h2": "Contact",
+    "mis_con_p": "Questions, retours ou partenariats ? Écrivez-nous directement à <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "btn_share_story": "Partager votre histoire",
+    "mis_btn2": "Lire notre promesse d’indépendance et de confidentialité",
+    "pro_h1": "Notre Promesse : Indépendance, Modération & Confidentialité",
+    "pro_lead": "Comment HireTales protège les contributeurs, reste indépendant des employeurs et garantit une modération équitable.",
+    "pro_s1_h2": "1. Indépendance Stricte",
+    "pro_s1_1": "Les employeurs ne peuvent jamais payer pour améliorer leurs classements, obtenir des distinctions ou supprimer une critique légitime.",
+    "pro_s1_2": "La publicité et les parrainages n’ont aucune influence sur la modération ou les notes.",
+    "pro_s2_h2": "2. Modération Équitable & Droit de Réponse",
+    "pro_s2_1": "Les récits positifs et critiques suivent les mêmes règles : filtrage du spam, abus, données personnelles et manipulations.",
+    "pro_s2_2": "Les récits anonymes reflètent des points de vue personnels et ne constituent pas des faits vérifiés indépendamment.",
+    "pro_s2_3": "Les employeurs peuvent signaler des erreurs factuelles ou atteintes à la vie privée et publier une réponse officielle clairement identifiée.",
+    "pro_s3_h2": "3. Confidentialité & Utilisation Responsable des Données",
+    "pro_s3_1": "<strong>Vérification privée :</strong> Les adresses e-mail servent uniquement à la vérification et à la prévention des abus ; elles ne sont jamais publiées ni partagées.",
+    "pro_s3_2": "<strong>Consentement séparé :</strong> L’inclusion de récits anonymisés dans la recherche RH ou des jeux de données IA est facultative et distincte.",
+    "pro_s3_3": "<strong>Droit de suppression :</strong> Vous avez changé d’avis ? Demandez la suppression définitive à tout moment en écrivant à <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> depuis la même adresse e-mail.",
+    "pro_s3_4": "<strong>Confidentialité &amp; conformité :</strong> Nous nous engageons à un traitement conforme RGPD/KVKK et à une modération transparente.",
+    "pro_btn2": "Voir la méthodologie des classements",
+    "shr_h1": "Partager Votre Histoire",
+    "shr_lead": "Partagez votre expérience vécue en entretien ou en poste dans un hôtel, resort ou établissement hôtelier. Aucun compte ni nom public requis.",
+    "lbl_email": "E-mail de vérification *",
+    "hint_email": "Jamais affiché publiquement ni partagé. Utilisé uniquement pour la vérification, la modération et confirmer toute demande de suppression (écrivez à <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> depuis cette même adresse).",
+    "lbl_lang": "Langue du récit",
+    "lbl_type": "Type d’expérience *",
+    "lbl_sector": "Type d’établissement *",
+    "opt_choose_sector": "Choisir le type d’établissement",
+    "lbl_company": "Hôtel, établissement ou employeur *",
+    "ph_company": "Nom complet, ex. Hilton Istanbul Bosphorus",
+    "hint_company": "Indiquez la sous-marque et l’emplacement exacts (ex. <em>DoubleTree by Hilton Istanbul – Moda</em>, pas seulement <em>Hilton Istanbul</em>).",
+    "lbl_country": "Pays *",
+    "ph_country": "Sélectionner ou saisir un pays",
+    "lbl_position": "Poste / Rôle *",
+    "ph_position": "ex. Réceptionniste",
+    "lbl_time": "Quand cela s’est-il passé ? *",
+    "opt_choose_year": "Choisir l’année",
+    "opt_2022_earlier": "2022 ou avant",
+    "lbl_rating": "Expérience globale *",
+    "opt_choose_rating": "Choisir une note",
+    "rat_5": "5 / 5 — Excellent",
+    "rat_4": "4 / 5 — Bon",
+    "rat_3": "3 / 5 — Mitigé",
+    "rat_2": "2 / 5 — Mauvais",
+    "rat_1": "1 / 5 — Très mauvais",
+    "lbl_recommend": "Recommanderiez-vous cet employeur ou ce processus d’entretien ?",
+    "rec_unsure": "Pas sûr(e)",
+    "rec_yes": "Oui",
+    "rec_no": "Non",
+    "lbl_story": "Racontez votre histoire *",
+    "ph_story": "Que s’est-il passé ? Qu’est-ce qui a bien fonctionné et que pourrait-on améliorer ?",
+    "note_trans": "Les histoires approuvées sont automatiquement traduites dans les 6 langues de la plateforme.",
+    "notice_pii": "Veuillez éviter les noms de personnes, adresses e-mail, numéros de téléphone, propos injurieux ou détails identifiant des particuliers.",
+    "lbl_research": "J’autorise séparément l’utilisation de mon histoire dûment anonymisée pour des recherches RH externes et des jeux de données IA.",
+    "hint_research": "Facultatif et non requis pour soumettre. La publication et le consentement aux données sont deux choix distincts.",
+    "btn_submit": "Soumettre pour examen",
+    "hint_terms": "En soumettant, vous acceptez notre <a href=\"#legal\" data-go=\"legal\" style=\"color:var(--mint-dark);font-weight:600;text-decoration:underline\">Politique de Confidentialité et Conditions d’Utilisation</a>.",
+    "leg_h1": "Politique de Confidentialité & Conditions d’Utilisation",
+    "leg_upd": "Dernière mise à jour : 29 décembre 2026 · Contact : <a href=\"mailto:contact@hiretales.com\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>",
+    "leg_p_h2": "Politique de Confidentialité (Conforme RGPD & KVKK)",
+    "leg_p1": "<strong>Données collectées :</strong> Les informations publiques saisies (type d’établissement, hôtel, pays, poste, année, note, recommandation, langue et texte) ainsi que votre e-mail privé de vérification et votre choix facultatif pour la recherche/IA.",
+    "leg_p2": "<strong>Utilisation de votre e-mail :</strong> Exclusivement pour la modération, la lutte contre les abus et les demandes de suppression. Il n’est <strong>jamais</strong> publié, vendu ni partagé.",
+    "leg_p3": "<strong>Stockage &amp; sécurité :</strong> Les soumissions sont stockées dans une base sécurisée à accès restreint aux seuls modérateurs autorisés.",
+    "leg_p4": "<strong>Consentement facultatif recherche/IA :</strong> La publication et l’inclusion anonymisée à des fins de recherche sont des choix distincts et facultatifs.",
+    "leg_p5": "<strong>Vos droits (accès, suppression &amp; retrait) :</strong> Demandez la suppression définitive à tout moment en écrivant à <a href=\"mailto:contact@hiretales.com?subject=Story%20Deletion%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a> depuis la même adresse e-mail.",
+    "leg_t_h2": "Conditions d’Utilisation & Règles de la Communauté",
+    "leg_t1": "<strong>Expériences personnelles et sincères uniquement :</strong> Les récits doivent refléter votre propre expérience d’entretien ou d’emploi.",
+    "leg_t2": "<strong>Aucune donnée personnelle ni propos abusifs :</strong> N’incluez pas de noms complets de particuliers, coordonnées, discours de haine, menaces ou secrets commerciaux.",
+    "leg_t3": "<strong>Modération &amp; indépendance :</strong> Chaque récit est vérifié avant publication. Les employeurs ne peuvent jamais payer pour modifier un classement ou supprimer une critique légitime.",
+    "leg_t4": "<strong>Signaler un problème :</strong> Pour signaler des données personnelles ou une inexactitude, contactez <a href=\"mailto:contact@hiretales.com?subject=Content%20Review%20Request\" style=\"color:var(--mint-dark);font-weight:650;text-decoration:underline\">contact@hiretales.com</a>.",
+    "leg_t5": "<strong>Avertissement :</strong> Les histoires publiées expriment l’opinion personnelle de contributeurs anonymes et ne sont pas des faits vérifiés indépendamment par HireTales.",
+    "leg_btn1": "Retour à l’accueil",
+    "ftr_text": "HireTales · Vraies Histoires. Meilleurs Lieux de Travail. · Histoires hôtelières modérées en toute indépendance",
+    "ftr_legal": "Confidentialité & Conditions"
+  }
+};
 
     const LANG_NAMES = {
       en: 'English',
@@ -1085,6 +1811,17 @@
           if (key === 'hero_h1') el.innerHTML = dict[key];
           else el.textContent = dict[key];
         }
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html] [data-go]').forEach(el => {
+        el.addEventListener('click', e => { e.preventDefault(); show(el.dataset.go, true); });
       });
 
       $('lang-bar').hidden = true;
