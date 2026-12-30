@@ -621,8 +621,23 @@
               </datalist>
             </div>
             <div class="field">
-              <label for="position" data-i18n="lbl_position">Position / Role *</label>
-              <input id="position" required maxlength="100" data-i18n-placeholder="ph_position" placeholder="e.g., Front Office Agent">
+              <label for="position" data-i18n="lbl_position">Department *</label>
+              <select id="position" required>
+                <option value="" data-i18n="opt_choose_dept">Choose department</option>
+                <option value="Front Office" data-i18n="dept_fo">Front Office</option>
+                <option value="Food & Beverage" data-i18n="dept_fb">Food &amp; Beverage</option>
+                <option value="Housekeeping" data-i18n="dept_hk">Housekeeping</option>
+                <option value="Kitchen / Culinary" data-i18n="dept_kit">Kitchen / Culinary</option>
+                <option value="Guest Relations / Concierge" data-i18n="dept_gr">Guest Relations / Concierge</option>
+                <option value="Sales & Marketing" data-i18n="dept_sm">Sales &amp; Marketing</option>
+                <option value="Human Resources" data-i18n="dept_hr">Human Resources</option>
+                <option value="Finance & Purchasing" data-i18n="dept_fin">Finance &amp; Purchasing</option>
+                <option value="Engineering & Maintenance" data-i18n="dept_eng">Engineering &amp; Maintenance</option>
+                <option value="Spa & Wellness" data-i18n="dept_spa">Spa &amp; Wellness</option>
+                <option value="Security" data-i18n="dept_sec">Security</option>
+                <option value="Management / Executive" data-i18n="dept_mgmt">Management / Executive</option>
+                <option value="Other" data-i18n="dept_other">Other</option>
+              </select>
             </div>
 
             <div class="field">
@@ -664,6 +679,21 @@
             <div class="char-row small muted">
               <span id="translation-note" data-i18n="note_trans">Approved stories are automatically translated into all 6 platform languages.</span>
               <span id="char-count">0 / 5,000 (min 30)</span>
+            </div>
+            <div class="row row-left" style="margin-top:10px;align-items:center">
+              <button type="button" id="polish-btn" class="alt" data-i18n="btn_polish">✨ Polish &amp; check with AI</button>
+              <span id="polish-status" class="small muted"></span>
+            </div>
+            <div id="polish-box" class="panel" style="margin:12px 0 0;padding:16px;background:var(--surface)" hidden>
+              <div class="row row-between" style="margin-bottom:8px">
+                <strong style="color:var(--navy);font-size:14.5px" data-i18n="polish_title">AI Suggestion (keeps your voice &amp; facts)</strong>
+              </div>
+              <div id="polish-warn" class="notice" style="margin:0 0 10px" hidden></div>
+              <p id="polish-preview" style="white-space:pre-wrap;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0 0 12px;font-size:14.5px"></p>
+              <div class="row row-left">
+                <button type="button" id="polish-accept" data-i18n="btn_use_suggestion">Use suggestion</button>
+                <button type="button" id="polish-dismiss" class="ghost" data-i18n="btn_keep_original">Keep my original</button>
+              </div>
             </div>
           </div>
 
@@ -961,7 +991,7 @@
     "stat3_t": "Multilingual",
     "stat3_d": "Write in your own language; AI translation makes approved stories readable in 6 languages.",
     "explore_h2": "Explore Stories",
-    "search_ph": "Search hotel, role, country, or keyword",
+    "search_ph": "Search hotel, department, country, or keyword",
     "flt_all_exp": "All experiences",
     "exp_interview": "Interview",
     "exp_current": "Current employee",
@@ -1029,7 +1059,7 @@
     "hint_company": "Include the exact sub-brand and property/district name (e.g., <em>DoubleTree by Hilton Istanbul – Moda</em>, not just <em>Hilton Istanbul</em>).",
     "lbl_country": "Country *",
     "ph_country": "Select or type a country",
-    "lbl_position": "Position / Role *",
+    "lbl_position": "Department *",
     "ph_position": "e.g., Front Office Agent",
     "lbl_time": "When did this happen? *",
     "opt_choose_year": "Choose year",
@@ -1069,7 +1099,25 @@
     "leg_t5": "<strong>Disclaimer:</strong> Published stories represent the personal opinions and firsthand perspectives of anonymous contributors and are not independently verified statements of fact by HireTales.",
     "leg_btn1": "Back to Home",
     "ftr_text": "HireTales · Real Stories. Better Workplaces. · Independently moderated hospitality stories",
-    "ftr_legal": "Privacy & Terms"
+    "ftr_legal": "Privacy & Terms",
+    "opt_choose_dept": "Choose department",
+    "dept_fo": "Front Office",
+    "dept_fb": "Food & Beverage",
+    "dept_hk": "Housekeeping",
+    "dept_kit": "Kitchen / Culinary",
+    "dept_gr": "Guest Relations / Concierge",
+    "dept_sm": "Sales & Marketing",
+    "dept_hr": "Human Resources",
+    "dept_fin": "Finance & Purchasing",
+    "dept_eng": "Engineering & Maintenance",
+    "dept_spa": "Spa & Wellness",
+    "dept_sec": "Security",
+    "dept_mgmt": "Management / Executive",
+    "dept_other": "Other",
+    "btn_polish": "✨ Polish & check with AI",
+    "polish_title": "AI Suggestion (keeps your voice & facts)",
+    "btn_use_suggestion": "Use suggestion",
+    "btn_keep_original": "Keep my original"
   },
   "tr": {
     "nav_home": "Ana Sayfa",
@@ -1089,7 +1137,7 @@
     "stat3_t": "Çok Dilli",
     "stat3_d": "Kendi dilinizde yazın; yapay zekâ çevirisi onaylanan hikâyeleri 6 dilde okunabilir kılar.",
     "explore_h2": "Hikâyeleri Keşfet",
-    "search_ph": "Otel, pozisyon, ülke veya anahtar kelime ara",
+    "search_ph": "Otel, departman, ülke veya anahtar kelime ara",
     "flt_all_exp": "Tüm deneyimler",
     "exp_interview": "Mülakat",
     "exp_current": "Mevcut çalışan",
@@ -1157,7 +1205,7 @@
     "hint_company": "Tam alt marka ve tesis/semt adını yazın (sadece <em>Hilton Istanbul</em> yerine <em>DoubleTree by Hilton Istanbul – Moda</em> gibi).",
     "lbl_country": "Ülke *",
     "ph_country": "Ülke seçin veya yazın",
-    "lbl_position": "Pozisyon / Rol *",
+    "lbl_position": "Departman *",
     "ph_position": "örn. Ön Büro Görevlisi",
     "lbl_time": "Ne zaman gerçekleşti? *",
     "opt_choose_year": "Yıl seçin",
@@ -1197,7 +1245,25 @@
     "leg_t5": "<strong>Sorumluluk reddi:</strong> Yayınlanan hikâyeler anonim kullanıcıların kişisel görüş ve deneyimlerini yansıtır; HireTales tarafından bağımsız olarak doğrulanmış olgu beyanları değildir.",
     "leg_btn1": "Ana Sayfaya Dön",
     "ftr_text": "HireTales · Gerçek Hikâyeler. Daha İyi İş Yerleri. · Bağımsız denetimli konaklama hikâyeleri",
-    "ftr_legal": "Gizlilik & Koşullar"
+    "ftr_legal": "Gizlilik & Koşullar",
+    "opt_choose_dept": "Departman seçin",
+    "dept_fo": "Ön Büro (Front Office)",
+    "dept_fb": "Yiyecek & İçecek (F&B)",
+    "dept_hk": "Kat Hizmetleri (Housekeeping)",
+    "dept_kit": "Mutfak",
+    "dept_gr": "Misafir İlişkileri / Concierge",
+    "dept_sm": "Satış & Pazarlama",
+    "dept_hr": "İnsan Kaynakları",
+    "dept_fin": "Finans & Satın Alma",
+    "dept_eng": "Teknik Servis / Mühendislik",
+    "dept_spa": "Spa & Wellness",
+    "dept_sec": "Güvenlik",
+    "dept_mgmt": "Yönetim / Üst Yönetim",
+    "dept_other": "Diğer",
+    "btn_polish": "✨ Yapay zekâ ile düzelt ve kontrol et",
+    "polish_title": "Yapay Zekâ Önerisi (üslubunuz ve gerçekler korunur)",
+    "btn_use_suggestion": "Öneriyi kullan",
+    "btn_keep_original": "Orijinal metni koru"
   },
   "de": {
     "nav_home": "Startseite",
@@ -1217,7 +1283,7 @@
     "stat3_t": "Mehrsprachig",
     "stat3_d": "Schreiben Sie in Ihrer Sprache; KI-Übersetzung macht freigegebene Geschichten in 6 Sprachen lesbar.",
     "explore_h2": "Geschichten entdecken",
-    "search_ph": "Hotel, Position, Land oder Stichwort suchen",
+    "search_ph": "Hotel, Abteilung, Land oder Stichwort suchen",
     "flt_all_exp": "Alle Erfahrungen",
     "exp_interview": "Vorstellungsgespräch",
     "exp_current": "Aktuelle/r Mitarbeiter/in",
@@ -1285,7 +1351,7 @@
     "hint_company": "Bitte genaue Untermarke und Standort angeben (z. B. <em>DoubleTree by Hilton Istanbul – Moda</em> statt nur <em>Hilton Istanbul</em>).",
     "lbl_country": "Land *",
     "ph_country": "Land auswählen oder eingeben",
-    "lbl_position": "Position / Rolle *",
+    "lbl_position": "Abteilung *",
     "ph_position": "z. B. Front Office Agent",
     "lbl_time": "Wann war das? *",
     "opt_choose_year": "Jahr wählen",
@@ -1325,7 +1391,25 @@
     "leg_t5": "<strong>Hinweis:</strong> Veröffentlichte Beiträge geben persönliche Meinungen anonymer Nutzender wieder und sind keine von HireTales unabhängig geprüften Tatsachen.",
     "leg_btn1": "Zurück zur Startseite",
     "ftr_text": "HireTales · Echte Geschichten. Bessere Arbeitsplätze. · Unabhängig moderierte Hotellerie-Geschichten",
-    "ftr_legal": "Datenschutz & Bedingungen"
+    "ftr_legal": "Datenschutz & Bedingungen",
+    "opt_choose_dept": "Abteilung wählen",
+    "dept_fo": "Front Office / Empfang",
+    "dept_fb": "Food & Beverage",
+    "dept_hk": "Housekeeping",
+    "dept_kit": "Küche / Kulinarik",
+    "dept_gr": "Guest Relations / Concierge",
+    "dept_sm": "Vertrieb & Marketing",
+    "dept_hr": "Personalwesen (HR)",
+    "dept_fin": "Finanzen & Einkauf",
+    "dept_eng": "Technik & Wartung",
+    "dept_spa": "Spa & Wellness",
+    "dept_sec": "Sicherheit",
+    "dept_mgmt": "Management / Direktion",
+    "dept_other": "Sonstiges",
+    "btn_polish": "✨ Mit KI prüfen & verbessern",
+    "polish_title": "KI-Vorschlag (behält Ihren Ton & Ihre Fakten)",
+    "btn_use_suggestion": "Vorschlag übernehmen",
+    "btn_keep_original": "Original behalten"
   },
   "it": {
     "nav_home": "Home",
@@ -1345,7 +1429,7 @@
     "stat3_t": "Multilingue",
     "stat3_d": "Scrivi nella tua lingua; la traduzione AI rende le storie approvate leggibili in 6 lingue.",
     "explore_h2": "Esplora le storie",
-    "search_ph": "Cerca hotel, ruolo, paese o parola chiave",
+    "search_ph": "Cerca hotel, reparto, paese o parola chiave",
     "flt_all_exp": "Tutte le esperienze",
     "exp_interview": "Colloquio",
     "exp_current": "Dipendente attuale",
@@ -1413,7 +1497,7 @@
     "hint_company": "Indica il sub-brand e la sede esatta (es. <em>DoubleTree by Hilton Istanbul – Moda</em>, non solo <em>Hilton Istanbul</em>).",
     "lbl_country": "Paese *",
     "ph_country": "Seleziona o digita un paese",
-    "lbl_position": "Ruolo / Posizione *",
+    "lbl_position": "Reparto *",
     "ph_position": "es. Front Office Agent",
     "lbl_time": "Quando è successo? *",
     "opt_choose_year": "Scegli l'anno",
@@ -1453,7 +1537,25 @@
     "leg_t5": "<strong>Disclaimer:</strong> Le storie pubblicate rappresentano opinioni personali di contributori anonimi e non fatti verificati in modo indipendente da HireTales.",
     "leg_btn1": "Torna alla Home",
     "ftr_text": "HireTales · Storie Vere. Ambienti di Lavoro Migliori. · Storie di ospitalità moderate in modo indipendente",
-    "ftr_legal": "Privacy & Termini"
+    "ftr_legal": "Privacy & Termini",
+    "opt_choose_dept": "Scegli reparto",
+    "dept_fo": "Front Office / Ricevimento",
+    "dept_fb": "Food & Beverage",
+    "dept_hk": "Housekeeping / Piani",
+    "dept_kit": "Cucina",
+    "dept_gr": "Guest Relations / Concierge",
+    "dept_sm": "Vendite & Marketing",
+    "dept_hr": "Risorse Umane (HR)",
+    "dept_fin": "Amministrazione & Acquisti",
+    "dept_eng": "Manutenzione / Ingegneria",
+    "dept_spa": "Spa & Wellness",
+    "dept_sec": "Sicurezza",
+    "dept_mgmt": "Direzione / Management",
+    "dept_other": "Altro",
+    "btn_polish": "✨ Migliora e controlla con l’AI",
+    "polish_title": "Suggerimento AI (mantiene il tuo tono e i fatti)",
+    "btn_use_suggestion": "Usa suggerimento",
+    "btn_keep_original": "Mantieni originale"
   },
   "es": {
     "nav_home": "Inicio",
@@ -1473,7 +1575,7 @@
     "stat3_t": "Multilingüe",
     "stat3_d": "Escribe en tu idioma; la traducción con IA hace legibles las historias aprobadas en 6 idiomas.",
     "explore_h2": "Explorar historias",
-    "search_ph": "Buscar hotel, puesto, país o palabra clave",
+    "search_ph": "Buscar hotel, departamento, país o palabra clave",
     "flt_all_exp": "Todas las experiencias",
     "exp_interview": "Entrevista",
     "exp_current": "Empleado/a actual",
@@ -1541,7 +1643,7 @@
     "hint_company": "Incluye la submarca y ubicación exacta (ej. <em>DoubleTree by Hilton Istanbul – Moda</em>, no solo <em>Hilton Istanbul</em>).",
     "lbl_country": "País *",
     "ph_country": "Selecciona o escribe un país",
-    "lbl_position": "Puesto / Rol *",
+    "lbl_position": "Departamento *",
     "ph_position": "ej. Recepcionista",
     "lbl_time": "¿Cuándo ocurrió? *",
     "opt_choose_year": "Elige el año",
@@ -1581,7 +1683,25 @@
     "leg_t5": "<strong>Aviso:</strong> Las historias reflejan opiniones personales de colaboradores anónimos y no afirmaciones verificadas de forma independiente por HireTales.",
     "leg_btn1": "Volver al Inicio",
     "ftr_text": "HireTales · Historias Reales. Mejores Lugares de Trabajo. · Historias de hostelería moderadas de forma independiente",
-    "ftr_legal": "Privacidad y Términos"
+    "ftr_legal": "Privacidad y Términos",
+    "opt_choose_dept": "Elige departamento",
+    "dept_fo": "Recepción (Front Office)",
+    "dept_fb": "Alimentos y Bebidas (F&B)",
+    "dept_hk": "Pisos / Housekeeping",
+    "dept_kit": "Cocina",
+    "dept_gr": "Atención al Huésped / Concierge",
+    "dept_sm": "Ventas y Marketing",
+    "dept_hr": "Recursos Humanos",
+    "dept_fin": "Finanzas y Compras",
+    "dept_eng": "Mantenimiento / Ingeniería",
+    "dept_spa": "Spa y Bienestar",
+    "dept_sec": "Seguridad",
+    "dept_mgmt": "Dirección / Gerencia",
+    "dept_other": "Otro",
+    "btn_polish": "✨ Mejorar y revisar con IA",
+    "polish_title": "Sugerencia de IA (conserva tu voz y los hechos)",
+    "btn_use_suggestion": "Usar sugerencia",
+    "btn_keep_original": "Mantener original"
   },
   "fr": {
     "nav_home": "Accueil",
@@ -1601,7 +1721,7 @@
     "stat3_t": "Multilingue",
     "stat3_d": "Écrivez dans votre langue ; la traduction IA rend les histoires approuvées lisibles en 6 langues.",
     "explore_h2": "Explorer les histoires",
-    "search_ph": "Rechercher hôtel, poste, pays ou mot-clé",
+    "search_ph": "Rechercher hôtel, département, pays ou mot-clé",
     "flt_all_exp": "Toutes les expériences",
     "exp_interview": "Entretien",
     "exp_current": "Employé(e) actuel(le)",
@@ -1669,7 +1789,7 @@
     "hint_company": "Indiquez la sous-marque et l’emplacement exacts (ex. <em>DoubleTree by Hilton Istanbul – Moda</em>, pas seulement <em>Hilton Istanbul</em>).",
     "lbl_country": "Pays *",
     "ph_country": "Sélectionner ou saisir un pays",
-    "lbl_position": "Poste / Rôle *",
+    "lbl_position": "Département *",
     "ph_position": "ex. Réceptionniste",
     "lbl_time": "Quand cela s’est-il passé ? *",
     "opt_choose_year": "Choisir l’année",
@@ -1709,7 +1829,25 @@
     "leg_t5": "<strong>Avertissement :</strong> Les histoires publiées expriment l’opinion personnelle de contributeurs anonymes et ne sont pas des faits vérifiés indépendamment par HireTales.",
     "leg_btn1": "Retour à l’accueil",
     "ftr_text": "HireTales · Vraies Histoires. Meilleurs Lieux de Travail. · Histoires hôtelières modérées en toute indépendance",
-    "ftr_legal": "Confidentialité & Conditions"
+    "ftr_legal": "Confidentialité & Conditions",
+    "opt_choose_dept": "Choisir un département",
+    "dept_fo": "Réception (Front Office)",
+    "dept_fb": "Restauration (F&B)",
+    "dept_hk": "Étages / Housekeeping",
+    "dept_kit": "Cuisine",
+    "dept_gr": "Relations Clients / Conciergerie",
+    "dept_sm": "Ventes & Marketing",
+    "dept_hr": "Ressources Humaines",
+    "dept_fin": "Finance & Achats",
+    "dept_eng": "Maintenance / Technique",
+    "dept_spa": "Spa & Bien-être",
+    "dept_sec": "Sécurité",
+    "dept_mgmt": "Direction / Management",
+    "dept_other": "Autre",
+    "btn_polish": "✨ Corriger et vérifier avec l’IA",
+    "polish_title": "Suggestion IA (préserve votre ton et vos faits)",
+    "btn_use_suggestion": "Utiliser la suggestion",
+    "btn_keep_original": "Garder l’original"
   }
 };
 
@@ -1838,6 +1976,66 @@
     }
     $('text').addEventListener('input', updateCharCount);
 
+    let polishUses = 0;
+    let lastPolishedText = '';
+
+    $('polish-btn').addEventListener('click', async () => {
+      const text = $('text').value.trim();
+      if (text.length < 30) {
+        $('polish-status').textContent = 'Write at least 30 characters first.';
+        return;
+      }
+      if (polishUses >= 5) {
+        $('polish-status').textContent = 'AI suggestion limit reached for this session.';
+        return;
+      }
+      if (!sb) {
+        $('polish-status').textContent = 'AI helper is temporarily unavailable.';
+        return;
+      }
+      $('polish-btn').disabled = true;
+      $('polish-status').textContent = 'Checking & polishing with AI...';
+      $('polish-box').hidden = true;
+
+      try {
+        const { data, error } = await sb.functions.invoke('polish-story', {
+          body: { text, language: $('lang').value }
+        });
+        if (error || data?.error || !data?.polished) {
+          $('polish-status').textContent = 'AI helper could not run right now—you can still submit your story as written.';
+        } else {
+          polishUses += 1;
+          lastPolishedText = data.polished;
+          $('polish-preview').textContent = data.polished;
+          if (data.warning) {
+            $('polish-warn').textContent = data.warning;
+            $('polish-warn').hidden = false;
+          } else {
+            $('polish-warn').hidden = true;
+          }
+          $('polish-box').hidden = false;
+          $('polish-status').textContent = '';
+        }
+      } catch {
+        $('polish-status').textContent = 'AI helper could not run right now—you can still submit your story as written.';
+      }
+      $('polish-btn').disabled = false;
+    });
+
+    $('polish-accept').addEventListener('click', () => {
+      if (lastPolishedText) {
+        $('text').value = lastPolishedText;
+        updateCharCount();
+      }
+      $('polish-box').hidden = true;
+      $('polish-status').textContent = 'Suggestion applied.';
+    });
+
+    $('polish-dismiss').addEventListener('click', () => {
+      $('polish-box').hidden = true;
+      $('polish-status').textContent = '';
+    });
+
     $('form').addEventListener('submit', async e => {
       e.preventDefault();
       const text = $('text').value.trim();
@@ -1888,6 +2086,8 @@
       $('status').innerHTML = '<div class="success"><strong>Thank you! Your story has been submitted securely to our moderation queue.</strong> Once reviewed and approved, it will be published anonymously on HireTales.<br><span class="small">Changed your mind? Email <a href="mailto:contact@hiretales.com?subject=Story%20Deletion%20Request" style="color:inherit;font-weight:700;text-decoration:underline">contact@hiretales.com</a> from the same email address you used to submit, and we will permanently delete your story.</span></div>';
       const currentLang = currentSiteLang;
       $('form').reset();
+      $('polish-box').hidden = true;
+      $('polish-status').textContent = '';
       applySiteLang(currentLang, true);
       updateCharCount();
     });
